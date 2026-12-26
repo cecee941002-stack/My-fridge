@@ -1,0 +1,3194 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="나의 냉장고" />
+  <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%EB%82%98%EC%9D%98%20%EB%83%89%EC%9E%A5%EA%B3%A0%22%2C%22short_name%22%3A%22%EB%82%98%EC%9D%98%20%EB%83%89%EC%9E%A5%EA%B3%A0%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f4f6f5%22%2C%22theme_color%22%3A%22%23059669%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2742%27%2520fill%3D%27%2523059669%27%2F%253E%253Crect%2520x%3D%2746%27%2520y%3D%2734%27%2520width%3D%27100%27%2520height%3D%27124%27%2520rx%3D%2716%27%2520fill%3D%27%2523ffffff%27%2F%253E%253Cline%2520x1%3D%2746%27%2520y1%3D%2792%27%2520x2%3D%27146%27%2520y2%3D%2792%27%2520stroke%3D%27%2523059669%27%2520stroke-width%3D%278%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <title>나의 냉장고</title>
+  <style>
+    :root {
+      --bg-outer: #e5eae8;
+      --bg-app: #f4f6f5;
+      --bg-card: #ffffff;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --text-muted: #9ca3af;
+      --border: #e5e7eb;
+      --border-soft: #f3f4f6;
+      --primary: #059669;
+      --primary-light: #10b981;
+      --primary-dark: #047857;
+      --primary-soft: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --orange-text: #c2410c;
+      --orange-soft: #fff7ed;
+      --orange-border: #fed7aa;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --blue: #0284c7;
+      --blue-soft: #f0f9ff;
+      --blue-border: #bae6fd;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --pink: #db2777;
+      --pink-soft: #fdf2f8;
+      --pink-border: #fbcfe8;
+      --postit-bg: #fef9c3;
+      --postit-border: #fde047;
+      --postit-text: #713f12;
+      --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 8px 22px rgba(17, 24, 39, 0.09);
+      --shadow-lg: 0 18px 40px rgba(17, 24, 39, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg-outer);
+      color: var(--text-main);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease; }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .hidden { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* App Shell */
+    .app-shell {
+      width: 100%; max-width: 480px; min-height: 100vh; margin: 0 auto;
+      background: var(--bg-app); display: flex; flex-direction: column; position: relative;
+      box-shadow: 0 0 36px rgba(17, 24, 39, 0.08);
+    }
+    .app-header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.22);
+    }
+    .brand-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--text-sub); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .header-cart-btn {
+      min-height: 36px; padding: 6px 10px; border-radius: 999px;
+      background: #fff; border: 1.5px solid var(--border); color: var(--text-main);
+      font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-cart-btn.has-items {
+      background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary-dark);
+    }
+    .cart-count-pill {
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      background: var(--primary); color: #fff; font-size: 11px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .header-cart-btn:not(.has-items) .cart-count-pill { background: #e5e7eb; color: var(--text-sub); }
+
+    .header-cta {
+      min-height: 36px; padding: 6px 12px; border-radius: 999px;
+      background: var(--primary); color: #fff; font-size: 12.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
+    }
+
+    .main-content { flex: 1; padding: 14px 16px 98px; display: flex; flex-direction: column; gap: 12px; }
+    .tab-panel { display: flex; flex-direction: column; gap: 12px; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; z-index: 35;
+      background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+      box-shadow: 0 -4px 14px rgba(17, 24, 39, 0.05);
+    }
+    .nav-btn {
+      position: relative; min-height: 50px; border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; color: var(--text-muted); padding: 6px 2px;
+    }
+    .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+    .nav-btn span { font-size: 10.5px; font-weight: 700; }
+    .nav-dot {
+      position: absolute; top: 6px; right: calc(50% - 14px);
+      width: 7px; height: 7px; border-radius: 50%; background: var(--red); border: 1.5px solid #fff;
+    }
+
+    /* Cards & Summary */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; box-shadow: var(--shadow-sm);
+    }
+    .card.expiring { border-color: var(--amber-border); }
+    .card.expired { border-color: var(--red-border); }
+    .card.owned-hl { border-color: var(--primary-border); }
+
+    .stat-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 8px; text-align: center; box-shadow: var(--shadow-sm);
+    }
+    .stat-card.active { border-color: var(--primary); background: var(--primary-soft); }
+    .stat-card strong { display: block; font-size: 19px; font-weight: 800; color: var(--text-main); margin-top: 2px; }
+    .stat-card span { font-size: 11.5px; font-weight: 700; color: var(--text-sub); }
+    .stat-card.active strong, .stat-card.active span { color: var(--primary-dark); }
+
+    .alert-banner {
+      width: 100%; text-align: left;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1px solid var(--amber-border); border-radius: 16px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .alert-banner-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .alert-icon {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--amber); color: #fff;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px;
+    }
+    .alert-title { font-size: 13.5px; font-weight: 800; color: #78350f; }
+    .alert-desc { font-size: 11.5px; color: #b45309; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Search & Chips */
+    .search-wrap { position: relative; width: 100%; }
+    .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+    .search-input {
+      width: 100%; min-height: 43px; padding: 10px 38px 10px 38px;
+      border-radius: 14px; border: 1px solid var(--border); background: #fff; font-size: 14px; outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12); }
+    .search-clear-btn {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      width: 24px; height: 24px; border-radius: 50%; background: #e5e7eb; color: var(--text-sub);
+      font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+
+    .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .chip {
+      min-height: 35px; padding: 6px 12px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+      background: #fff; color: var(--text-sub); border: 1px solid var(--border);
+    }
+    .chip.active { background: var(--text-main); color: #fff; border-color: var(--text-main); }
+    .chip.active-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .toggle-pill {
+      min-height: 34px; display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); background: #fff; color: var(--text-sub);
+    }
+    .toggle-pill.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+
+    /* Badges & Buttons */
+    .badge-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 3px 8px; border-radius: 7px; font-size: 11px; font-weight: 700; border: 1px solid transparent;
+    }
+    .b-fridge { background: var(--primary-soft); color: var(--primary-dark); }
+    .b-freezer { background: var(--blue-soft); color: var(--blue); }
+    .b-room { background: #f3f4f6; color: #4b5563; }
+    .b-fresh { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary-border); }
+    .b-expiring { background: var(--amber-soft); color: #b45309; border-color: var(--amber-border); }
+    .b-missing { background: var(--orange-soft); color: var(--orange-text); border-color: var(--orange-border); }
+    .b-expired { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .b-today { background: var(--red); color: #fff; }
+    .b-neutral { background: #f3f4f6; color: var(--text-sub); }
+    .b-owned { background: var(--primary); color: #fff; }
+    .b-ready { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary-border); }
+    .b-note { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+    .b-m0 { background: #f3f4f6; color: #6b7280; }
+    .b-m1 { background: #e0f2fe; color: #0369a1; }
+    .b-m2 { background: #fef3c7; color: #b45309; }
+    .b-m3 { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+
+    .tag-temp { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary-border); }
+    .tag-science { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+    .tag-pairing { background: var(--amber-soft); color: #b45309; border-color: var(--amber-border); }
+    .tag-prep { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+    .tag-season { background: var(--pink-soft); color: var(--pink); border-color: var(--pink-border); }
+    .tag-free { background: #f3f4f6; color: #4b5563; border-color: #d1d5db; }
+
+    .card-title { font-size: 16px; font-weight: 800; margin-top: 6px; letter-spacing: -0.01em; }
+    .card-meta { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
+    .card-actions {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-top: 10px; padding-top: 10px;
+      border-top: 1px solid var(--border-soft); flex-wrap: wrap;
+    }
+    .btn-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn-sm {
+      min-height: 34px; padding: 6px 10px; border-radius: 9px;
+      font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-tip { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid var(--primary-border); }
+    .btn-consume { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+    .btn-soft { background: #f3f4f6; color: var(--text-sub); }
+    .btn-danger-soft { background: var(--red-soft); color: var(--red); }
+
+    .btn-cart-add {
+      width: 100%; min-height: 38px; margin-top: 10px; padding: 8px 12px;
+      border-radius: 11px; font-size: 13px; font-weight: 800;
+      background: var(--primary-soft); color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-cart-add.in-cart {
+      background: #f3f4f6; color: var(--primary-dark); border-color: var(--border);
+    }
+
+    .btn-primary {
+      min-height: 43px; background: var(--primary); color: #fff;
+      padding: 10px 15px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-secondary {
+      min-height: 43px; background: #e5e7eb; color: var(--text-main);
+      padding: 10px 15px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    .missing-box {
+      padding: 11px 12px; border-radius: 12px;
+      background: var(--orange-soft); border: 1.5px solid var(--orange-border);
+      color: #9a3412; font-size: 12.5px; line-height: 1.5;
+    }
+    .ready-box {
+      padding: 10px 12px; border-radius: 12px;
+      background: var(--primary-soft); border: 1.5px solid var(--primary-border);
+      color: var(--primary-dark); font-size: 12.5px; font-weight: 700;
+    }
+
+    .empty-state {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 18px; padding: 32px 18px; text-align: center;
+    }
+    .empty-state h3 { font-size: 15px; font-weight: 700; }
+    .empty-state p { font-size: 12.5px; color: var(--text-muted); margin-top: 5px; }
+
+    /* Study Notes & Photo Lightbox */
+    .segment-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid var(--border); margin-bottom: 14px; }
+    .segment-tab {
+      padding: 10px 6px; font-size: 13.5px; font-weight: 700; color: var(--text-muted);
+      border-bottom: 2.5px solid transparent; margin-bottom: -1.5px; text-align: center;
+    }
+    .segment-tab.active { color: var(--primary-dark); border-bottom-color: var(--primary); }
+
+    .tip-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 13px; box-shadow: var(--shadow-sm); }
+    .tip-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+    .tip-card-body { font-size: 13.5px; color: var(--text-main); line-height: 1.55; white-space: pre-line; }
+    .tip-photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 9px; }
+    .tip-photo-grid.single { grid-template-columns: 1fr; }
+    .tip-photo-thumb {
+      position: relative; width: 100%; height: 156px; border-radius: 11px; overflow: hidden;
+      border: 1px solid var(--border); background: #f3f4f6; padding: 0;
+    }
+    .tip-photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tip-photo-badge {
+      position: absolute; left: 8px; bottom: 8px;
+      background: rgba(17, 24, 39, 0.72); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; backdrop-filter: blur(4px);
+    }
+    .tip-draft-thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .tip-draft-thumb {
+      position: relative; width: 76px; height: 76px; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--border); background: #f3f4f6;
+    }
+    .tip-draft-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tip-draft-del {
+      position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(17, 24, 39, 0.78); color: #fff; font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lightbox-backdrop {
+      position: fixed; inset: 0; z-index: 120; background: rgba(11, 15, 23, 0.94);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px;
+    }
+    .lightbox-img { max-width: 100%; max-height: 78vh; border-radius: 14px; object-fit: contain; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+    .lightbox-bar {
+      width: 100%; max-width: 460px; display: flex; align-items: center; justify-content: space-between;
+      color: #fff; margin-bottom: 12px; gap: 10px;
+    }
+    .backup-reminder-banner {
+      width: 100%; background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1px solid var(--amber-border); border-radius: 14px; padding: 11px 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .storage-gauge {
+      background: #f9fafb; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      margin-bottom: 12px; font-size: 12px; color: var(--text-sub);
+    }
+    .storage-bar-bg { width: 100%; height: 7px; border-radius: 999px; background: #e5e7eb; overflow: hidden; margin-top: 6px; }
+    .storage-bar-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.25s ease; }
+    .tip-form-box { background: #f9fafb; border: 1.5px solid var(--primary-border); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+
+    .guide-block { border-radius: 12px; padding: 11px 12px; font-size: 13px; line-height: 1.55; }
+    .guide-block-title { font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+    .g-how { background: var(--primary-soft); border: 1px solid var(--primary-border); color: #064e3b; }
+    .g-avoid { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #78350f; }
+    .g-spoil { background: var(--red-soft); border: 1px solid var(--red-border); color: #881337; }
+
+    .live-tip-box { background: var(--primary-soft); border: 1.5px solid var(--primary-border); border-radius: 12px; padding: 11px; margin-top: 8px; }
+    .related-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .related-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px;
+      background: #f3f4f6; border: 1px solid var(--border); font-size: 12.5px; font-weight: 700;
+    }
+
+    .ing-row { display: grid; grid-template-columns: 1.35fr 0.72fr 0.95fr auto; gap: 6px; align-items: center; margin-bottom: 7px; }
+    .ing-row .form-input, .ing-row .form-select { min-height: 39px; padding: 7px 9px; font-size: 13px; border-radius: 10px; }
+    .ing-row-del { width: 35px; height: 39px; border-radius: 10px; background: var(--red-soft); color: var(--red); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+
+    .measure-item {
+      width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border-radius: 11px; background: #fff; border: 1px solid var(--border); font-size: 13px;
+    }
+
+    .star-picker {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 12px; border-radius: 12px; border: 1px solid var(--border); background: #fff; min-height: 43px;
+    }
+    .star-btn { font-size: 24px; line-height: 1; padding: 3px; color: #d1d5db; }
+    .star-btn.active { color: #f59e0b; }
+
+    .recipe-memo-box {
+      padding: 12px; border-radius: 14px; background: var(--blue-soft);
+      border: 1px solid var(--blue-border); color: #0c4a6e; font-size: 13px; white-space: pre-line; line-height: 1.55;
+    }
+    .postit-box { background: var(--postit-bg); border: 1.5px solid var(--postit-border); border-radius: 14px; padding: 12px 13px; color: var(--postit-text); }
+
+    /* Calendar & Study */
+    .slim-cal-bar {
+      width: 100%; background: #fff; border: 1.5px solid var(--primary-border);
+      border-radius: 14px; padding: 11px 14px; box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .slim-cal-left { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 800; color: var(--text-main); }
+    .slim-cal-right { font-size: 12.5px; font-weight: 800; color: var(--primary); display: inline-flex; align-items: center; gap: 2px; }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-dow { font-size: 11px; font-weight: 700; color: var(--text-muted); padding: 4px 0; }
+    .cal-cell {
+      height: 40px; border-radius: 12px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600; background: #f9fafb;
+    }
+    .cal-cell.empty { background: transparent; pointer-events: none; }
+    .cal-cell.today { border: 1.5px solid var(--primary); color: var(--primary-dark); }
+    .cal-cell.stamped {
+      background: var(--primary); color: #fff; font-weight: 800; border-radius: 999px;
+      width: 38px; height: 38px; margin: 1px auto; box-shadow: 0 3px 8px rgba(5, 150, 105, 0.25);
+    }
+    .cal-cell.selected-day { box-shadow: 0 0 0 2.5px #111827; }
+    .cal-day-logs { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 8px; }
+
+    .rating-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .rating-btn {
+      min-height: 58px; padding: 8px 6px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: #fff; font-size: 12px; font-weight: 700; color: var(--text-sub);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    }
+    .rating-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+
+    /* Shopping Cart Modal */
+    .cart-add-row { display: flex; gap: 7px; margin-bottom: 12px; }
+    .cart-add-row .form-input { flex: 1; min-height: 40px; }
+    .cart-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 11px; border-radius: 12px; background: #fff; border: 1px solid var(--border);
+    }
+    .cart-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; cursor: pointer; }
+    .cart-checkbox {
+      width: 20px; height: 20px; border-radius: 6px; accent-color: var(--primary); flex-shrink: 0; cursor: pointer;
+    }
+    .cart-source-pill {
+      font-size: 11px; font-weight: 700; color: var(--text-sub);
+      background: #f3f4f6; padding: 3px 8px; border-radius: 999px; white-space: nowrap; max-width: 110px; overflow: hidden; text-overflow: ellipsis;
+    }
+    .cart-del-btn {
+      width: 26px; height: 26px; border-radius: 8px; color: var(--text-muted); font-size: 13px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .cart-del-btn:hover { background: var(--red-soft); color: var(--red); }
+
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .switch-btn { width: 50px; height: 30px; border-radius: 999px; background: #d1d5db; position: relative; flex-shrink: 0; }
+    .switch-btn.on { background: var(--primary); }
+    .switch-knob {
+      width: 24px; height: 24px; border-radius: 50%; background: #fff;
+      position: absolute; top: 3px; left: 3px; transition: transform 0.2s ease; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .switch-btn.on .switch-knob { transform: translateX(20px); }
+
+    /* Modal & Form */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(17, 24, 39, 0.52);
+      backdrop-filter: blur(2px); display: flex; align-items: flex-end; justify-content: center;
+    }
+    @media (min-width: 520px) { .modal-backdrop { align-items: center; padding: 16px; } }
+    .modal-sheet {
+      width: 100%; max-width: 480px; background: #fff; border-radius: 24px 24px 0 0;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+      max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); animation: slideUp 0.16s ease-out;
+    }
+    @media (min-width: 520px) { .modal-sheet { border-radius: 24px; } }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .modal-title { font-size: 18px; font-weight: 800; }
+    .modal-close { width: 35px; height: 35px; border-radius: 10px; background: #f3f4f6; color: var(--text-sub); font-size: 16px; font-weight: 700; flex-shrink: 0; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; min-height: 43px; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: #fff; font-size: 14px; outline: none;
+    }
+    .form-textarea { min-height: 82px; resize: vertical; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12); }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .quick-days { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .quick-day-btn { min-height: 34px; padding: 6px 11px; border-radius: 9px; background: #f3f4f6; color: var(--text-sub); font-size: 12px; font-weight: 700; }
+    .modal-footer {
+      position: sticky; bottom: -20px; background: #fff;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-top: 16px; padding: 12px 0 4px; border-top: 1px solid var(--border-soft);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); z-index: 90;
+      width: 100%; max-width: 448px; padding: 0 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none;
+    }
+    .toast {
+      width: 100%; background: #1f2937; color: #fff; padding: 11px 14px; border-radius: 14px;
+      font-size: 13px; font-weight: 700; box-shadow: var(--shadow-md);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      pointer-events: auto; animation: slideUp 0.15s ease-out;
+    }
+    .toast.error { background: var(--red); }
+    .toast-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .toast-undo-btn {
+      padding: 6px 10px; border-radius: 9px; background: rgba(255, 255, 255, 0.16); color: #fff;
+      font-size: 12px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+    }
+    .toast-action-btn {
+      padding: 6px 11px; border-radius: 9px; background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+    }
+
+    @keyframes slideUp { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2.5"></rect>
+            <line x1="5" y1="10" x2="19" y2="10"></line>
+            <line x1="9" y1="6" x2="9" y2="7.5"></line>
+            <line x1="9" y1="13.5" x2="9" y2="16.5"></line>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <h1 id="header-title" class="brand-title">나의 냉장고</h1>
+          <p id="header-sub" class="brand-sub">신선한 재료 관리 &amp; 나만의 요리 공부</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="header-cart-btn" type="button" class="header-cart-btn" data-action="open-cart" aria-label="장보기 목록 열기">
+          <span>🛒</span>
+          <span id="header-cart-count" class="cart-count-pill">0</span>
+        </button>
+        <button id="header-cta-btn" type="button" class="header-cta" data-action="header-cta">
+          <span>＋</span><span id="header-cta-label">재료 추가</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <div id="fatal-error-box" class="card hidden" style="border-color:var(--red-border); background:var(--red-soft); color:var(--red);"></div>
+
+      <!-- 탭 1: 냉장고 -->
+      <section id="panel-fridge" class="tab-panel">
+        <div id="fridge-alert-container"></div>
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="fridge-search" class="search-input" placeholder="재료 검색..." autocomplete="off" />
+          <button type="button" id="fridge-search-clear" class="search-clear-btn hidden" data-action="clear-search" data-target="fridge" aria-label="검색어 지우기">✕</button>
+        </div>
+        <div id="fridge-filter-container" class="chip-row no-scrollbar"></div>
+        <div id="fridge-list-container" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+
+      <!-- 탭 2: 추천 -->
+      <section id="panel-recommend" class="tab-panel hidden">
+        <div id="recommend-content" class="tab-panel"></div>
+      </section>
+
+      <!-- 탭 3: 레시피 -->
+      <section id="panel-recipes" class="tab-panel hidden">
+        <div id="recipe-study-container"></div>
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="recipe-search" class="search-input" placeholder="레시피·재료 검색..." autocomplete="off" />
+          <button type="button" id="recipe-search-clear" class="search-clear-btn hidden" data-action="clear-search" data-target="recipe" aria-label="검색어 지우기">✕</button>
+        </div>
+        <div id="recipe-cat-container" class="chip-row no-scrollbar"></div>
+        <div id="recipe-list-container" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+
+      <!-- 탭 4: 식재료 -->
+      <section id="panel-guide" class="tab-panel hidden">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="guide-search" class="search-input" placeholder="식재료·공부 노트 검색..." autocomplete="off" />
+          <button type="button" id="guide-search-clear" class="search-clear-btn hidden" data-action="clear-search" data-target="guide" aria-label="검색어 지우기">✕</button>
+        </div>
+        <div id="guide-filter-container" class="tab-panel" style="gap:10px;"></div>
+        <div id="guide-list-container" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+
+      <!-- 탭 5: 알림 -->
+      <section id="panel-alerts" class="tab-panel hidden">
+        <div id="alerts-content" class="tab-panel"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="메인 메뉴">
+      <button type="button" class="nav-btn active" data-action="switch-tab" data-tab="fridge" id="nav-fridge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"></rect><line x1="5" y1="10" x2="19" y2="10"></line></svg>
+        <span>냉장고</span>
+      </button>
+      <button type="button" class="nav-btn" data-action="switch-tab" data-tab="recommend" id="nav-recommend">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"></path></svg>
+        <span>추천</span>
+      </button>
+      <button type="button" class="nav-btn" data-action="switch-tab" data-tab="recipes" id="nav-recipes">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span>레시피</span>
+      </button>
+      <button type="button" class="nav-btn" data-action="switch-tab" data-tab="guide" id="nav-guide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+        <span>식재료</span>
+      </button>
+      <button type="button" class="nav-btn" data-action="switch-tab" data-tab="alerts" id="nav-alerts">
+        <span id="nav-alert-dot" class="nav-dot hidden"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        <span>알림</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="lightbox-root"></div>
+  <div id="toast-container" class="toast-wrap"></div>
+  <input type="file" id="json-import-input" accept="application/json" class="hidden" />
+  <input type="file" id="tip-photo-input" accept="image/*" multiple class="hidden" />
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. 상수 및 34종 한국 가정 식재료 도감
+      // =====================================================================
+      const STORAGE_KEY = 'fridge_manager_v5_cart';
+      const DB_NAME = 'MyFridgeDB';
+      const DB_VERSION = 1;
+      const PHOTO_STORE = 'notePhotos';
+      const MAX_TIP_PHOTOS = 2;
+      const MAX_PHOTO_WIDTH = 760;
+      const PHOTO_QUALITY = 0.76;
+      const BACKUP_REMINDER_DAYS = 7;
+      const BACKUP_REMINDER_EDITS = 10;
+
+      const RECIPE_CATS = ['전체', '한식', '양식', '중식', '일식', '기타'];
+      const GUIDE_CATS = ['전체', '채소', '육류·해산물', '유제품·달걀', '두부·곡류', '과일', '양념·오일'];
+      const UNITS = ['', 'g', 'ml', '개', '모', '대', '쪽', '큰술', '작은술', '컵', '약간'];
+      const TIP_TAGS = [
+        { id: '온도·시간', cls: 'tag-temp' },
+        { id: '조리 원리', cls: 'tag-science' },
+        { id: '손질법', cls: 'tag-prep' },
+        { id: '보관팁', cls: 'tag-pairing' },
+        { id: '맛 궁합', cls: 'tag-season' },
+        { id: '자유 메모', cls: 'tag-free' }
+      ];
+
+      let memoryStore = null;
+      let dbPromise = null;
+      const photoUrlCache = new Map();
+
+      const SYNONYM_GROUPS = [
+        ['달걀', '계란', '유정란', '특란'],
+        ['김치', '묵은지', '배추김치'],
+        ['돼지고기', '앞다리살', '삼겹살', '목살', '돼지고기앞다리살'],
+        ['소고기', '우삼겹', '차돌박이', '국거리'],
+        ['진간장', '국간장', '간장', '양조간장'],
+        ['미림', '맛술', '미림·맛술'],
+        ['대파', '파', '쪽파'],
+        ['파스타면', '스파게티면', '파스타'],
+        ['마늘', '다진마늘', '깐마늘', '통마늘']
+      ];
+
+      const DEFAULT_GUIDES = [
+        { id: 'g1', emoji: '🧅', name: '양파', keywords: ['양파', '적양파'], category: '채소', loc: '실온', days: 14, tip: '껍질째 망이나 종이봉투에 담아 서늘하고 통풍 잘 되는 실온에 보관하세요. 깐 양파는 물기를 닦아 랩으로 싸서 냉장 보관합니다.', avoid: '감자와 함께 두면 습기와 가스 때문에 둘 다 빨리 썩습니다.', spoil: '겉이 물러지고 검은 곰팡이나 시큼한 냄새가 나면 폐기하세요.' },
+        { id: 'g2', emoji: '🥬', name: '대파', keywords: ['대파', '파'], category: '채소', loc: '냉장', days: 10, tip: '흰 부분과 초록 부분을 나눠 키친타월로 감싼 뒤 밀폐용기에 세워 냉장 보관하세요. 송송 썰어 냉동하면 2개월 이상 씁니다.', avoid: '물기가 남은 채 밀봉하면 금방 짓무릅니다.', spoil: '끈적한 점액이 생기거나 잎이 누렇게 변하면 상한 것입니다.' },
+        { id: 'g3', emoji: '🧄', name: '마늘', keywords: ['마늘', '다진마늘', '깐마늘', '통마늘'], category: '채소', loc: '냉장', days: 14, tip: '깐 마늘은 키친타월을 깐 밀폐용기에 보관하고, 다진 마늘은 지퍼백에 얇게 펴 칼등으로 금을 그어 냉동하면 편합니다.', avoid: '습한 곳에 두면 싹이 트거나 곰팡이가 생깁니다.', spoil: '갈색으로 무르거나 시큼한 냄새가 나면 버리세요.' },
+        { id: 'g4', emoji: '🥔', name: '감자', keywords: ['감자'], category: '채소', loc: '실온', days: 14, tip: '신문지나 종이 상자에 담아 직사광선이 없는 서늘한 실온에 보관하세요. 사과 1개를 함께 두면 싹이 덜 납니다.', avoid: '냉장 보관 시 전분이 당으로 변해 조리 시 색과 맛이 떨어집니다.', spoil: '껍질이 초록색으로 변하거나 싹이 깊게 난 부분은 반드시 도려내세요.' },
+        { id: 'g5', emoji: '🥕', name: '당근', keywords: ['당근'], category: '채소', loc: '냉장', days: 14, tip: '흙당근은 그대로 신문지에 싸고, 세척 당근은 물기를 완전히 제거해 키친타월로 감싸 냉장 보관하세요.', avoid: '물기가 고이면 표면이 검게 변하며 쉽게 물러집니다.', spoil: '표면이 미끈거리고 탄력이 없어지면 상한 신호입니다.' },
+        { id: 'g6', emoji: '🍅', name: '토마토', keywords: ['토마토', '방울토마토'], category: '채소', loc: '냉장', days: 7, tip: '덜 익은 토마토는 실온에서 후숙하고, 완숙 토마토는 꼭지를 떼어 키친타월을 깐 용기에 냉장 보관하세요.', avoid: '꼭지를 둔 채 보관하면 수분이 빠져나가고 곰팡이가 잘 핍니다.', spoil: '껍질이 터져 시큼한 즙이 나오거나 곰팡이가 보이면 폐기하세요.' },
+        { id: 'g7', emoji: '🍆', name: '가지', keywords: ['가지'], category: '채소', loc: '냉장', days: 5, tip: '물기를 닦아 키친타월이나 신문지로 감싼 뒤 지퍼백에 넣어 채소칸(저온 장해 주의)에 보관하세요.', avoid: '너무 차가운 냉장고 안쪽(0℃ 부근)에 두면 속이 검게 변합니다.', spoil: '껍질이 쭈글쭈글해지고 눌렀을 때 푹 들어가며 신내가 나면 폐기하세요.' },
+        { id: 'g8', emoji: '🥬', name: '양배추', keywords: ['양배추'], category: '채소', loc: '냉장', days: 14, tip: '심지를 도려낸 자리에 물에 적신 키친타월을 채우고 랩으로 감싸 냉장 보관하면 아삭함이 오래 유지됩니다.', avoid: '심지를 그대로 두면 수분을 빼앗겨 잎이 빨리 시듭니다.', spoil: '잎 가장자리가 검게 변하고 썩은 냄새가 나면 제거하세요.' },
+        { id: 'g9', emoji: '🌿', name: '깻잎', keywords: ['깻잎'], category: '채소', loc: '냉장', days: 7, tip: '줄기 끝이 바닥을 향하게 세워 키친타월과 함께 밀폐용기에 담아 냉장 보관하세요.', avoid: '눕혀서 겹쳐 두면 아래쪽 잎이 금방 검게 짓무릅니다.', spoil: '잎이 검게 변하고 물러지며 특유의 향이 사라지면 상한 것입니다.' },
+        { id: 'g10', emoji: '🥬', name: '청경채', keywords: ['청경채'], category: '채소', loc: '냉장', days: 5, tip: '밑동을 정리하지 않은 상태로 키친타월에 싸서 지퍼백에 세워 냉장 보관하세요.', avoid: '씻어서 보관하면 잎이 빠르게 시들고 누렇게 변합니다.', spoil: '잎이 누렇게 변하거나 줄기가 물러지면 폐기하세요.' },
+        { id: 'g11', emoji: '🍄', name: '버섯', keywords: ['버섯', '양송이', '표고버섯', '새송이', '팽이버섯'], category: '채소', loc: '냉장', days: 7, tip: '씻지 않은 상태로 종이봉투나 키친타월로 감싸 습기를 조절하며 냉장 보관하세요.', avoid: '비닐봉지에 밀봉하면 물방울이 맺혀 하루 만에 미끈거립니다.', spoil: '표면이 끈적하고 암모니아 같은 불쾌한 냄새가 나면 버리세요.' },
+        { id: 'g12', emoji: '🥒', name: '애호박', keywords: ['애호박', '주키니'], category: '채소', loc: '냉장', days: 7, tip: '물기를 닦아 키친타월로 감싼 뒤 지퍼백에 넣어 채소칸에 보관하세요.', avoid: '물기가 닿은 상태로 비닐에 두면 표면이 금방 물러집니다.', spoil: '표면이 물러지고 씨 부분이 갈색으로 변하면 폐기하세요.' },
+        { id: 'g13', emoji: '🌶️', name: '청양고추', keywords: ['청양고추', '고추', '홍고추'], category: '채소', loc: '냉장', days: 10, tip: '꼭지를 떼고 물기를 제거해 키친타월을 깐 밀폐용기에 보관하거나 어슷 썰어 냉동하세요.', avoid: '물기가 있으면 며칠 만에 곰팡이가 생깁니다.', spoil: '물러지거나 하얀 곰팡이가 보이면 버리세요.' },
+        { id: 'g14', emoji: '🥬', name: '묵은지·김치', keywords: ['묵은지', '김치', '배추김치'], category: '채소', loc: '냉장', days: 30, tip: '공기 접촉을 최소화하도록 김치 국물에 잠기게 눌러 담고, 위생 비닐로 표면을 덮어 냉장(0~2℃) 보관하세요.', avoid: '상온에 오래 두면 과발효되어 군내가 납니다.', spoil: '표면에 두꺼운 골마지가 피고 썩은 냄새가 나면 폐기하세요.' },
+        { id: 'g15', emoji: '🥩', name: '돼지고기 앞다리살', keywords: ['돼지고기', '앞다리살', '삼겹살', '목살'], category: '육류·해산물', loc: '냉장', days: 3, tip: '키친타월로 핏물을 닦고 1회분씩 소분해 랩과 지퍼백으로 이중 밀봉하세요. 3일 이상 보관 시 냉동하세요.', avoid: '냉장고 문 쪽은 온도 변화가 커서 고기가 빨리 상합니다.', spoil: '표면이 끈적거리고 회색빛이 돌며 시큼한 냄새가 나면 폐기하세요.' },
+        { id: 'g16', emoji: '🥩', name: '소고기', keywords: ['소고기', '우삼겹', '차돌박이'], category: '육류·해산물', loc: '냉장', days: 3, tip: '핏물을 제거하고 식용유를 얇게 발라 밀봉하면 산화를 줄일 수 있습니다. 장기 보관은 냉동하세요.', avoid: '해동한 고기를 다시 냉동하면 육즙과 식감이 크게 망가집니다.', spoil: '불쾌한 악취가 나고 표면이 미끈거리면 섭취하지 마세요.' },
+        { id: 'g17', emoji: '🍗', name: '닭다리살', keywords: ['닭다리살', '닭고기', '닭가슴살'], category: '육류·해산물', loc: '냉장', days: 2, tip: '가금류는 변질이 빠르므로 구입 후 2일 내 조리하고, 남은 양은 물기 제거 후 밀봉해 냉동하세요.', avoid: '생닭을 씻을 때 주변 식재료에 물이 튀지 않도록 주의하세요.', spoil: '회색빛이 돌고 시큼하거나 썩은 냄새가 나면 즉시 폐기하세요.' },
+        { id: 'g18', emoji: '🦐', name: '새우', keywords: ['새우', '냉동새우', '생새우'], category: '육류·해산물', loc: '냉동', days: 30, tip: '내장을 제거하고 1회분씩 소분해 물을 약간 넣어 얼리면 수분 증발과 냉동 화상을 막을 수 있습니다.', avoid: '상온 해동은 세균 번식이 빠르므로 냉장 해동이나 찬물 유수 해동을 하세요.', spoil: '검게 변색되고 강한 비린내·암모니아 냄새가 나면 상한 것입니다.' },
+        { id: 'g19', emoji: '🥚', name: '달걀', keywords: ['달걀', '계란'], category: '유제품·달걀', loc: '냉장', days: 21, tip: '뾰족한 부분이 아래로 가도록 종이 판째 냉장고 안쪽 선반에 보관하세요. 씻지 말고 보관해야 보호막이 유지됩니다.', avoid: '냉장고 문 쪽 보관 시 여닫는 충격과 온도 변화로 신선도가 떨어집니다.', spoil: '물에 넣었을 때 둥둥 뜨거나 깨뜨렸을 때 악취가 나면 폐기하세요.' },
+        { id: 'g20', emoji: '🥛', name: '우유', keywords: ['우유', '생크림'], category: '유제품·달걀', loc: '냉장', days: 7, tip: '개봉 후 입구를 깨끗이 닫아 냉장고 안쪽(0~4℃)에 보관하고 가급적 3~5일 내 소비하세요.', avoid: '입구에 대고 직접 마시면 세균이 번식해 하루 만에도 상할 수 있습니다.', spoil: '몽글몽글 덩어리가 생기거나 시큼한 냄새가 나면 버리세요.' },
+        { id: 'g21', emoji: '🧈', name: '버터', keywords: ['버터', '무염버터', '가염버터'], category: '유제품·달걀', loc: '냉동', days: 60, tip: '10~20g씩 조각내어 종이호일로 감싼 뒤 밀폐용기에 담아 냉동 보관하면 냄새 배임 없이 오래 씁니다.', avoid: '포장을 열어두면 냉장고 냄새를 그대로 흡수합니다.', spoil: '표면이 짙은 노란색으로 변하고 산패된 기름 냄새가 나면 폐기하세요.' },
+        { id: 'g22', emoji: '🧀', name: '치즈', keywords: ['치즈', '모짜렐라', '파마산', '슬라이스치즈'], category: '유제품·달걀', loc: '냉장', days: 14, tip: '슈레드 치즈는 지퍼백에 공기를 빼서 냉동 보관하면 뭉치지 않고 오래 씁니다.', avoid: '습기가 차면 금방 곰팡이가 핍니다.', spoil: '푸른색·검은색 곰팡이나 강한 암모니아 냄새가 나면 폐기하세요.' },
+        { id: 'g23', emoji: '🧊', name: '두부', keywords: ['두부', '순두부'], category: '두부·곡류', loc: '냉장', days: 4, tip: '남은 두부는 밀폐용기에 담고 두부가 잠길 만큼 깨끗한 생수와 소금 한 꼬집을 넣어 냉장 보관하세요(2일마다 물 교체).', avoid: '물 없이 두면 표면이 마르고 시큼하게 변합니다.', spoil: '물이 탁해지고 두부 표면이 미끈거리며 신맛이 나면 버리세요.' },
+        { id: 'g24', emoji: '🍝', name: '파스타면', keywords: ['파스타면', '스파게티면', '파스타'], category: '두부·곡류', loc: '실온', days: 180, tip: '개봉 후에는 밀폐 용기나 지퍼백에 담아 습기가 없는 서늘한 실온에 보관하세요.', avoid: '싱크대 아래처럼 습한 곳에 두면 눅눅해지고 벌레가 생길 수 있습니다.', spoil: '곰팡이 반점이나 꿉꿉한 냄새가 나면 폐기하세요.' },
+        { id: 'g25', emoji: '🍞', name: '식빵', keywords: ['식빵', '바게트', '빵'], category: '두부·곡류', loc: '냉동', days: 30, tip: '2일 내 먹을 양만 실온에 두고, 나머지는 한 장씩 랩이나 지퍼백에 밀봉해 냉동 보관 후 바로 토스트하세요.', avoid: '냉장 보관하면 전분 노화가 가장 빨라져 퍽퍽해집니다.', spoil: '푸른색·흰색 곰팡이나 눅눅한 신내가 나면 전체 폐기하세요.' },
+        { id: 'g26', emoji: '🍎', name: '사과', keywords: ['사과'], category: '과일', loc: '냉장', days: 14, tip: '에틸렌 가스를 많이 내뿜으므로 하나씩 랩이나 지퍼백에 개별 밀봉해 채소칸에 따로 보관하세요.', avoid: '다른 과일·채소와 함께 두면 주변 재료가 빠르게 물러집니다.', spoil: '과육이 갈색으로 크게 무르거나 술 냄새가 나면 제거하세요.' },
+        { id: 'g27', emoji: '🍌', name: '바나나', keywords: ['바나나'], category: '과일', loc: '실온', days: 5, tip: '꼭지 부분을 랩이나 호일로 감싸고 바나나 걸이에 걸어 실온 보관하면 갈변을 늦출 수 있습니다.', avoid: '냉장 보관 시 저온 장해로 껍질이 검게 변합니다.', spoil: '과육이 검게 물러지고 초파리가 꼬이며 시큼한 냄새가 나면 버리세요.' },
+        { id: 'g28', emoji: '🍶', name: '진간장·국간장', keywords: ['진간장', '국간장', '간장', '양조간장'], category: '양념·오일', loc: '냉장', days: 180, tip: '개봉 후에는 산화를 막기 위해 뚜껑을 꼭 닫아 냉장 보관하면 향과 감칠맛이 오래 유지됩니다.', avoid: '가스레인지 옆 따뜻한 곳에 두면 색이 검어지고 향이 날아갑니다.', spoil: '표면에 하얀 골마지가 과하게 피거나 쿰쿰한 냄새가 나면 교체하세요.' },
+        { id: 'g29', emoji: '🫒', name: '올리브유', keywords: ['올리브유', '엑스트라버진', '식용유'], category: '양념·오일', loc: '실온', days: 180, tip: '빛과 열에 약하므로 어두운 병에 담아 서늘한 찬장에 보관하고, 개봉 후 6개월 내 사용하는 것이 좋습니다.', avoid: '냉장 보관 시 기름이 하얗게 굳고, 화구 옆은 산패가 빨라집니다.', spoil: '크레파스나 쩐내 같은 산패 냄새가 나면 섭취하지 마세요.' },
+        { id: 'g30', emoji: '🫙', name: '참기름', keywords: ['참기름', '들기름'], category: '양념·오일', loc: '실온', days: 90, tip: '참기름은 서늘한 실온(어두운 곳), 들기름은 산패가 빨라 반드시 냉장 보관하세요.', avoid: '투명 병에 햇빛을 받으면 고소한 향이 금방 사라집니다.', spoil: '고소한 향 대신 텁텁한 쩐내가 나면 폐기하세요.' },
+        { id: 'g31', emoji: '🦪', name: '굴소스', keywords: ['굴소스'], category: '양념·오일', loc: '냉장', days: 180, tip: '개봉 후 반드시 냉장 보관하고, 사용 후 병 입구에 묻은 소스를 닦아 닫아야 곰팡이를 막습니다.', avoid: '상온 보관 시 발효·변질이 빠르게 일어납니다.', spoil: '입구나 표면에 곰팡이가 피거나 시큼한 냄새가 나면 폐기하세요.' },
+        { id: 'g32', emoji: '🌶️', name: '두반장', keywords: ['두반장', '고추장', '된장'], category: '양념·오일', loc: '냉장', days: 180, tip: '깨끗하고 마른 숟가락으로 덜어 쓰고, 표면을 평평하게 정리해 냉장 보관하세요.', avoid: '물기 묻은 숟가락을 넣으면 곰팡이가 생기기 쉽습니다.', spoil: '색이 지나치게 검어지고 곰팡이나 이상한 신내가 나면 버리세요.' },
+        { id: 'g33', emoji: '🥣', name: '감자전분', keywords: ['감자전분', '전분', '옥수수전분', '밀가루'], category: '양념·오일', loc: '실온', days: 180, tip: '습기를 잘 흡수하므로 밀폐용기나 지퍼백에 담아 서늘하고 건조한 곳에 보관하세요.', avoid: '개봉 후 집게로만 대충 닫아두면 뭉치거나 벌레가 생길 수 있습니다.', spoil: '덩어리가 심하게 뭉치거나 꿉꿉한 곰팡이 냄새가 나면 폐기하세요.' },
+        { id: 'g34', emoji: '🍾', name: '미림·맛술', keywords: ['미림', '맛술', '청주', '쯔유'], category: '양념·오일', loc: '냉장', days: 180, tip: '개봉 후에는 향과 당분 변질을 막기 위해 냉장 보관하는 것이 안전합니다.', avoid: '직사광선이 닿는 실온에 오래 두면 색이 짙어지고 풍미가 떨어집니다.', spoil: '부유물이 생기거나 강한 식초 냄새가 나면 폐기하세요.' }
+      ];
+
+      // =====================================================================
+      // 2. 저장소 & IndexedDB 사진 관리 & 날짜/문자열 유틸리티
+      // =====================================================================
+      function readStore() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) { /* 메모리 폴백 */ }
+        return memoryStore;
+      }
+
+      function writeStore(data) {
+        memoryStore = data;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) { /* 메모리 폴백 */ }
+      }
+
+      function openPhotoDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) {
+            reject(new Error('IndexedDB 미지원'));
+            return;
+          }
+          const req = window.indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (ev) => {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains(PHOTO_STORE)) {
+              db.createObjectStore(PHOTO_STORE, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error('IndexedDB 열기 실패'));
+        });
+        return dbPromise;
+      }
+
+      async function savePhotoRecord(record) {
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(PHOTO_STORE, 'readwrite');
+          tx.objectStore(PHOTO_STORE).put(record);
+          tx.oncomplete = () => resolve(record);
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function getPhotoRecord(photoId) {
+        if (!photoId) return null;
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(PHOTO_STORE, 'readonly');
+          const req = tx.objectStore(PHOTO_STORE).get(photoId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function deletePhotoRecord(photoId) {
+        if (!photoId) return;
+        const cached = photoUrlCache.get(photoId);
+        if (cached) {
+          URL.revokeObjectURL(cached);
+          photoUrlCache.delete(photoId);
+        }
+        try {
+          const db = await openPhotoDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(PHOTO_STORE, 'readwrite');
+            tx.objectStore(PHOTO_STORE).delete(photoId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) { console.error(e); }
+      }
+
+      async function getAllPhotoRecords() {
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(PHOTO_STORE, 'readonly');
+          const req = tx.objectStore(PHOTO_STORE).getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function clearAllPhotoRecords() {
+        photoUrlCache.forEach((url) => URL.revokeObjectURL(url));
+        photoUrlCache.clear();
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(PHOTO_STORE, 'readwrite');
+          tx.objectStore(PHOTO_STORE).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > MAX_PHOTO_WIDTH) {
+                h = Math.round((h * MAX_PHOTO_WIDTH) / w);
+                w = MAX_PHOTO_WIDTH;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              canvas.toBlob((blob) => {
+                if (!blob) { reject(new Error('이미지 압축 실패')); return; }
+                resolve({
+                  id: uid('photo'),
+                  blob,
+                  mime: 'image/jpeg',
+                  size: blob.size,
+                  createdAt: Date.now()
+                });
+              }, 'image/jpeg', PHOTO_QUALITY);
+            };
+            img.onerror = () => reject(new Error('이미지 로드 실패'));
+            img.src = ev.target.result;
+          };
+          reader.onerror = () => reject(new Error('파일 읽기 실패'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function blobToDataUrl(blob) {
+        return new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = () => reject(r.error);
+          r.readAsDataURL(blob);
+        });
+      }
+
+      function dataUrlToBlob(dataUrl, fallbackMime = 'image/jpeg') {
+        const parts = String(dataUrl).split(',');
+        const mimeMatch = parts[0] && parts[0].match(/data:([^;]+);base64/);
+        const mime = mimeMatch ? mimeMatch[1] : fallbackMime;
+        const bin = atob(parts[1] || '');
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+      }
+
+      async function hydrateNoteThumbnails() {
+        const imgs = document.querySelectorAll('img[data-photo-id]');
+        for (const img of imgs) {
+          const pid = img.dataset.photoId;
+          if (!pid) continue;
+          if (photoUrlCache.has(pid)) {
+            img.src = photoUrlCache.get(pid);
+            continue;
+          }
+          try {
+            const rec = await getPhotoRecord(pid);
+            if (rec && rec.blob) {
+              const url = URL.createObjectURL(rec.blob);
+              photoUrlCache.set(pid, url);
+              img.src = url;
+            }
+          } catch (e) { /* 무시 */ }
+        }
+      }
+
+      function getToday() {
+        const d = new Date();
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      }
+
+      function formatYMD(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDays(days) {
+        const d = getToday();
+        d.setDate(d.getDate() + Number(days));
+        return formatYMD(d);
+      }
+
+      function daysLeft(ymd) {
+        if (!ymd || typeof ymd !== 'string') return 999;
+        const p = ymd.split('-').map(Number);
+        if (p.length !== 3 || p.some(isNaN)) return 999;
+        return Math.round((new Date(p[0], p[1] - 1, p[2]) - getToday()) / 86400000);
+      }
+
+      function uid(prefix) {
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      }
+
+      function norm(s) {
+        return String(s || '').toLowerCase().replace(/\s+/g, '');
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatMeasure(ing) {
+        if (!ing || typeof ing === 'string') return '';
+        const a = String(ing.amount || '').trim();
+        const u = String(ing.unit || '').trim();
+        if (!a && !u) return '';
+        return a ? `${a}${u}` : u;
+      }
+
+      function diffInfo(level) {
+        const n = Math.min(5, Math.max(1, Number(level) || 2));
+        const labels = { 1: '매우 쉬움', 2: '쉬움', 3: '보통', 4: '어려움', 5: '도전' };
+        return { level: n, stars: '★'.repeat(n) + '☆'.repeat(5 - n), label: labels[n] };
+      }
+
+      function tipTagCls(tag) {
+        const f = TIP_TAGS.find(t => t.id === tag);
+        return f ? f.cls : 'tag-free';
+      }
+
+      function namesMatch(a, b) {
+        const na = norm(a);
+        const nb = norm(b);
+        if (!na || !nb) return false;
+        if (na === nb || na.includes(nb) || nb.includes(na)) return true;
+        for (const grp of SYNONYM_GROUPS) {
+          const ha = grp.some(w => na.includes(norm(w)) || norm(w).includes(na));
+          const hb = grp.some(w => nb.includes(norm(w)) || norm(w).includes(nb));
+          if (ha && hb) return true;
+        }
+        return false;
+      }
+
+      // =====================================================================
+      // 3. 초기 샘플 데이터 (오늘 날짜 기준 동적 생성)
+      // =====================================================================
+      function createSampleData() {
+        const now = getToday();
+        const today = formatYMD(now);
+        const curY = now.getFullYear(), curM = now.getMonth(), curD = now.getDate();
+        const curMonthDay = (dayOffset) => formatYMD(new Date(curY, curM, Math.max(1, curD - dayOffset)));
+        const prevMonthDay = (d) => formatYMD(new Date(curY, curM - 1, d));
+
+        return {
+          ingredients: [
+            { id: uid('ing'), name: '돼지고기 앞다리살', location: '냉장', qty: '300g', expiry: addDays(2), memo: '' },
+            { id: uid('ing'), name: '달걀', location: '냉장', qty: '10개', expiry: addDays(12), memo: '' },
+            { id: uid('ing'), name: '토마토', location: '냉장', qty: '3개', expiry: addDays(4), memo: '' },
+            { id: uid('ing'), name: '묵은지', location: '냉장', qty: '500g', expiry: addDays(20), memo: '' },
+            { id: uid('ing'), name: '양파', location: '실온', qty: '2개', expiry: addDays(10), memo: '' },
+            { id: uid('ing'), name: '굴소스', location: '냉장', qty: '1병', expiry: addDays(90), memo: '' },
+            { id: uid('ing'), name: '파스타면', location: '실온', qty: '500g', expiry: addDays(120), memo: '' }
+          ],
+          recipes: [
+            {
+              id: uid('rec'), name: '토마토 달걀볶음', category: '중식', difficulty: 1,
+              ingredients: [
+                { name: '토마토', amount: '2', unit: '개' },
+                { name: '달걀', amount: '3', unit: '개' },
+                { name: '굴소스', amount: '1', unit: '큰술' }
+              ],
+              steps: '1. 달걀을 풀어 스크램블로 80%만 익혀 덜어둡니다.\n2. 팬에 토마토를 볶다가 굴소스로 간합니다.\n3. 달걀을 다시 넣어 약불에서 가볍게 섞어 완성합니다.',
+              memo: '달걀은 약불+잔열로 마무리해야 몽글몽글 부드러움.',
+              cookLogs: [
+                { id: uid('log'), date: prevMonthDay(5), rating: 'ok', memo: '소금 간 살짝 부족.' },
+                { id: uid('log'), date: prevMonthDay(12), rating: 'ok', memo: '토마토를 크게 썰기.' },
+                { id: uid('log'), date: prevMonthDay(20), rating: 'great', memo: '불 조절 완벽!' },
+                { id: uid('log'), date: curMonthDay(7), rating: 'great', memo: '굴소스 1큰술이 딱 맞음.' },
+                { id: uid('log'), date: curMonthDay(1), rating: 'great', memo: '토마토 껍질을 살짝 데쳐 벗기면 훨씬 부드러움!' }
+              ]
+            },
+            {
+              id: uid('rec'), name: '돼지고기 김치찌개', category: '한식', difficulty: 3,
+              ingredients: [
+                { name: '돼지고기 앞다리살', amount: '200', unit: 'g' },
+                { name: '묵은지', amount: '300', unit: 'g' },
+                { name: '두부', amount: '1', unit: '모' },
+                { name: '대파', amount: '1', unit: '대' }
+              ],
+              steps: '1. 냄비에 돼지고기와 묵은지를 먼저 볶습니다.\n2. 물 600ml를 붓고 중불에서 15분간 끓입니다.\n3. 두부와 대파를 넣고 5분 더 끓여 완성합니다.',
+              memo: '김치가 덜 익었으면 식초 반 작은술 추가.',
+              cookLogs: [
+                { id: uid('log'), date: prevMonthDay(14), rating: 'ok', memo: '고기 먼저 충분히 볶기.' },
+                { id: uid('log'), date: prevMonthDay(25), rating: 'great', memo: '국물이 아주 진함.' },
+                { id: uid('log'), date: curMonthDay(4), rating: 'great', memo: '앞다리살을 넉넉히 넣으니 감칠맛 최고.' }
+              ]
+            },
+            {
+              id: uid('rec'), name: '어향가지', category: '중식', difficulty: 3,
+              ingredients: [
+                { name: '가지', amount: '2', unit: '개' },
+                { name: '돼지고기 앞다리살', amount: '100', unit: 'g' },
+                { name: '굴소스', amount: '1', unit: '큰술' }
+              ],
+              steps: '1. 가지를 어슷 썰어 노릇하게 구워 덜어둡니다.\n2. 다진 돼지고기를 볶다가 굴소스와 양념을 넣습니다.\n3. 가지를 넣고 센 불에 빠르게 볶아 마무리합니다.',
+              memo: '가지에 전분을 살짝 묻혀 구우면 기름을 덜 먹음.',
+              cookLogs: [
+                { id: uid('log'), date: curMonthDay(9), rating: 'ok', memo: '가지 굽기 성공, 다음엔 두반장 조금 추가!' }
+              ]
+            },
+            {
+              id: uid('rec'), name: '알리오 올리오', category: '양식', difficulty: 2,
+              ingredients: [
+                { name: '파스타면', amount: '100', unit: 'g' },
+                { name: '마늘', amount: '5', unit: '쪽' },
+                { name: '올리브유', amount: '3', unit: '큰술' }
+              ],
+              steps: '1. 소금물에 면을 7분 삶습니다.\n2. 약불에서 올리브유에 편마늘 향을 냅니다.\n3. 면과 면수를 넣고 빠르게 유화시켜 완성합니다.',
+              memo: '마늘이 갈색이 되기 직전에 면수 투입!',
+              cookLogs: [
+                { id: uid('log'), date: prevMonthDay(18), rating: 'bad', memo: '마늘을 살짝 태움. 다음엔 꼭 약불 유지!' }
+              ]
+            }
+          ],
+          shoppingList: [
+            { id: uid('shop'), name: '우유', measure: '1팩', sources: ['직접 입력'], checked: false },
+            { id: uid('shop'), name: '두부', measure: '1모', sources: ['돼지고기 김치찌개'], checked: false }
+          ],
+          customGuides: [],
+          studyNotes: {
+            g19: [
+              { id: uid('tip'), tag: '온도·시간', text: '반숙 6분 30초 · 완숙 10분 · 찬물 샤워 필수', photoIds: [], date: today },
+              { id: uid('tip'), tag: '조리 원리', text: '흰자 60℃ · 노른자 65℃ 응고 · 스크램블은 약불 마무리', photoIds: [], date: today },
+              { id: uid('tip'), tag: '맛 궁합', text: '버터, 간장, 토마토, 대파와 궁합 좋음', photoIds: [], date: today }
+            ]
+          },
+          settings: {
+            studyModeEnabled: true,
+            lastBackupAt: '',
+            editCountSinceBackup: 0,
+            persistentGranted: false
+          }
+        };
+      }
+
+      // =====================================================================
+      // 4. 앱 상태 관리 & 헬퍼
+      // =====================================================================
+      const state = {
+        activeTab: 'fridge',
+        ingredients: [],
+        recipes: [],
+        shoppingList: [],
+        customGuides: [],
+        studyNotes: {},
+        settings: {
+          studyModeEnabled: true,
+          lastBackupAt: '',
+          editCountSinceBackup: 0,
+          persistentGranted: false
+        },
+        storageStats: { photoCount: 0, photoBytes: 0, textBytes: 0 },
+        fridgeFilter: '전체',
+        fridgeSearch: '',
+        recommendStatus: '전체 보기',
+        recipeCategory: '전체',
+        recipeSearch: '',
+        guideCategory: '전체',
+        guideSearch: '',
+        guideOnlyOwned: false,
+        guideOnlyNoted: false,
+        calYear: getToday().getFullYear(),
+        calMonth: getToday().getMonth(),
+        calSelectedDay: '',
+        lightbox: null,
+        modal: null
+      };
+
+      function persist(trackEdit = true) {
+        if (trackEdit) {
+          state.settings.editCountSinceBackup = (Number(state.settings.editCountSinceBackup) || 0) + 1;
+        }
+        writeStore({
+          ingredients: state.ingredients,
+          recipes: state.recipes,
+          shoppingList: state.shoppingList,
+          customGuides: state.customGuides,
+          studyNotes: state.studyNotes,
+          settings: state.settings
+        });
+      }
+
+      function getBackupReminderInfo() {
+        const edits = Number(state.settings.editCountSinceBackup) || 0;
+        const last = state.settings.lastBackupAt;
+        let daysSince = null;
+        if (last) {
+          const diffMs = Date.now() - new Date(last).getTime();
+          if (!isNaN(diffMs)) daysSince = Math.floor(diffMs / 86400000);
+        }
+        const overdueDays = daysSince === null ? false : daysSince >= BACKUP_REMINDER_DAYS;
+        const overdueEdits = edits >= BACKUP_REMINDER_EDITS;
+        const neverBackedUp = !last && edits >= 4;
+        if (overdueDays) return { needed: true, text: `💾 마지막 백업 후 ${daysSince}일이 지났어요` };
+        if (overdueEdits) return { needed: true, text: `💾 백업 이후 ${edits}번 수정되었어요` };
+        if (neverBackedUp) return { needed: true, text: '💾 아직 백업 기록이 없어요 (안전 보관 권장)' };
+        return { needed: false, text: '' };
+      }
+
+      async function requestPersistentStorage() {
+        try {
+          if (navigator.storage && navigator.storage.persist) {
+            const granted = await navigator.storage.persist();
+            state.settings.persistentGranted = Boolean(granted);
+            persist(false);
+          }
+        } catch (e) { /* 무시 */ }
+      }
+
+      async function refreshStorageStats() {
+        try {
+          const records = await getAllPhotoRecords();
+          const photoCount = records.length;
+          const photoBytes = records.reduce((sum, r) => sum + (r.size || (r.blob ? r.blob.size : 0)), 0);
+          let textBytes = 0;
+          try {
+            const raw = window.localStorage.getItem(STORAGE_KEY) || '';
+            textBytes = new Blob([raw]).size;
+          } catch (e) { textBytes = 0; }
+          state.storageStats = { photoCount, photoBytes, textBytes };
+          if (state.activeTab === 'alerts') {
+            const el = document.getElementById('alerts-content');
+            if (el) el.innerHTML = renderAlertsTab();
+          }
+        } catch (e) { /* 무시 */ }
+      }
+
+      function loadState() {
+        const saved = readStore();
+        const isFirstRun = !(saved && Array.isArray(saved.ingredients));
+        const src = isFirstRun ? createSampleData() : saved;
+        state.ingredients = src.ingredients || [];
+        state.recipes = (src.recipes || []).map(r => ({
+          id: r.id || uid('rec'),
+          name: r.name || '이름 없는 레시피',
+          category: r.category || '한식',
+          difficulty: Math.min(5, Math.max(1, Number(r.difficulty) || 2)),
+          ingredients: Array.isArray(r.ingredients) ? r.ingredients : [],
+          steps: r.steps || '',
+          memo: r.memo || '',
+          cookLogs: Array.isArray(r.cookLogs) ? r.cookLogs : []
+        }));
+        state.shoppingList = Array.isArray(src.shoppingList) ? src.shoppingList : [];
+        state.customGuides = Array.isArray(src.customGuides) ? src.customGuides : [];
+        state.studyNotes = (src.studyNotes && typeof src.studyNotes === 'object') ? src.studyNotes : {};
+        state.settings = {
+          studyModeEnabled: src.settings ? src.settings.studyModeEnabled !== false : true,
+          lastBackupAt: (src.settings && src.settings.lastBackupAt) || '',
+          editCountSinceBackup: Number(src.settings && src.settings.editCountSinceBackup) || 0,
+          persistentGranted: Boolean(src.settings && src.settings.persistentGranted)
+        };
+        persist(false);
+      }
+
+      function getAllGuides() {
+        const customMap = new Map(state.customGuides.map(g => [g.id, g]));
+        const merged = DEFAULT_GUIDES.map(g => customMap.has(g.id) ? customMap.get(g.id) : g);
+        const extras = state.customGuides.filter(g => !DEFAULT_GUIDES.some(d => d.id === g.id));
+        return [...extras, ...merged];
+      }
+
+      function findGuideByName(name) {
+        if (!name || !String(name).trim()) return null;
+        const all = getAllGuides();
+        for (const g of all) {
+          if (namesMatch(name, g.name)) return g;
+          if (Array.isArray(g.keywords) && g.keywords.some(k => namesMatch(name, k))) return g;
+        }
+        return null;
+      }
+
+      function isOwnedInFridge(guide) {
+        return state.ingredients.some(ing => {
+          if (namesMatch(ing.name, guide.name)) return true;
+          return Array.isArray(guide.keywords) && guide.keywords.some(k => namesMatch(ing.name, k));
+        });
+      }
+
+      function getNotes(guideId) {
+        return Array.isArray(state.studyNotes[guideId]) ? state.studyNotes[guideId] : [];
+      }
+
+      function evaluateRecipe(recipe) {
+        const owned = [];
+        const missing = [];
+        const expiringUsed = [];
+        for (const ing of recipe.ingredients) {
+          const match = state.ingredients.find(f => namesMatch(f.name, ing.name));
+          if (match) {
+            const dl = daysLeft(match.expiry);
+            const isExp = dl <= 3;
+            owned.push({ ing, fridge: match, isExp });
+            if (isExp) expiringUsed.push(match);
+          } else {
+            missing.push(ing);
+          }
+        }
+        const total = recipe.ingredients.length || 1;
+        const matchPercent = Math.round((owned.length / total) * 100);
+        return { recipe, owned, missing, expiringUsed, matchPercent, canCookNow: missing.length === 0 && recipe.ingredients.length > 0 };
+      }
+
+      function isItemInCart(name) {
+        return state.shoppingList.some(item => namesMatch(item.name, name));
+      }
+
+      function areAllMissingInCart(missingList) {
+        return missingList.length > 0 && missingList.every(m => isItemInCart(m.name));
+      }
+
+      function addItemsToCart(items, sourceLabel) {
+        const addedNames = [];
+        items.forEach(item => {
+          const nm = String(item.name || '').trim();
+          if (!nm) return;
+          const measure = String(item.measure || '').trim();
+          const existing = state.shoppingList.find(c => namesMatch(c.name, nm));
+          if (existing) {
+            if (sourceLabel && !existing.sources.includes(sourceLabel)) {
+              existing.sources.push(sourceLabel);
+            }
+            if (!existing.measure && measure) existing.measure = measure;
+          } else {
+            state.shoppingList.push({
+              id: uid('shop'),
+              name: nm,
+              measure,
+              sources: sourceLabel ? [sourceLabel] : ['직접 입력'],
+              checked: false
+            });
+            addedNames.push(nm);
+          }
+        });
+        persist();
+        return addedNames;
+      }
+
+      function getMasteryBadge(count) {
+        if (count >= 5) return `<span class="badge b-m3">🏆 ${count}회·마스터</span>`;
+        if (count >= 3) return `<span class="badge b-m2">⭐ ${count}회·익숙</span>`;
+        if (count >= 1) return `<span class="badge b-m1">🌱 ${count}회·입문</span>`;
+        return `<span class="badge b-m0">🌱 0회·입문</span>`;
+      }
+
+      function showToast(msg, options) {
+        const wrap = document.getElementById('toast-container');
+        if (!wrap) return;
+        const opts = typeof options === 'boolean' ? { isError: options } : (options || {});
+        const el = document.createElement('div');
+        el.className = 'toast' + (opts.isError ? ' error' : '');
+
+        const span = document.createElement('span');
+        span.textContent = msg;
+        el.appendChild(span);
+
+        if ((opts.undoText && typeof opts.onUndo === 'function') || (opts.actionText && typeof opts.onAction === 'function')) {
+          const actWrap = document.createElement('div');
+          actWrap.className = 'toast-actions';
+          if (opts.undoText && typeof opts.onUndo === 'function') {
+            const undoBtn = document.createElement('button');
+            undoBtn.type = 'button';
+            undoBtn.className = 'toast-undo-btn';
+            undoBtn.textContent = opts.undoText;
+            undoBtn.addEventListener('click', () => {
+              opts.onUndo();
+              el.remove();
+            });
+            actWrap.appendChild(undoBtn);
+          }
+          if (opts.actionText && typeof opts.onAction === 'function') {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'toast-action-btn';
+            btn.textContent = opts.actionText;
+            btn.addEventListener('click', () => {
+              opts.onAction();
+              el.remove();
+            });
+            actWrap.appendChild(btn);
+          }
+          el.appendChild(actWrap);
+        }
+
+        wrap.innerHTML = '';
+        wrap.appendChild(el);
+        const duration = opts.duration || (opts.actionText || opts.undoText ? 5000 : 2500);
+        setTimeout(() => { if (el.parentNode) el.remove(); }, duration);
+      }
+
+      // =====================================================================
+      // 5. 탭 1: 냉장고
+      // =====================================================================
+      function renderFridgeList() {
+        const listEl = document.getElementById('fridge-list-container');
+        if (!listEl) return;
+        const q = norm(state.fridgeSearch);
+        const list = state.ingredients
+          .filter(i => {
+            if (state.fridgeFilter === '임박·만료') return daysLeft(i.expiry) <= 3;
+            if (state.fridgeFilter !== '전체') return i.location === state.fridgeFilter;
+            return true;
+          })
+          .filter(i => !q || norm(i.name).includes(q) || norm(i.qty).includes(q))
+          .sort((a, b) => daysLeft(a.expiry) - daysLeft(b.expiry));
+
+        listEl.innerHTML = list.length === 0 ? `
+          <div class="empty-state">
+            <h3>표시할 재료가 없어요</h3>
+            <p>우측 상단 '+ 재료 추가' 버튼으로 장본 재료를 등록해 보세요.</p>
+          </div>
+        ` : list.map(item => {
+          const dl = daysLeft(item.expiry);
+          const locCls = item.location === '냉장' ? 'b-fridge' : item.location === '냉동' ? 'b-freezer' : 'b-room';
+          let dBadge = `<span class="badge b-fresh">D-${dl}</span>`;
+          let cardCls = '';
+          if (dl < 0) { dBadge = `<span class="badge b-expired">만료 ${Math.abs(dl)}일 경과</span>`; cardCls = 'expired'; }
+          else if (dl === 0) { dBadge = `<span class="badge b-today">오늘 만료 (D-Day)</span>`; cardCls = 'expired'; }
+          else if (dl <= 3) { dBadge = `<span class="badge b-expiring">임박 D-${dl}</span>`; cardCls = 'expiring'; }
+          const guide = findGuideByName(item.name);
+          return `
+            <div class="card ${cardCls}">
+              <div class="badge-row">
+                <span class="badge ${locCls}">${escapeHtml(item.location)}</span>
+                ${dBadge}
+              </div>
+              <h3 class="card-title">${escapeHtml(item.name)}</h3>
+              <p class="card-meta">유통기한: ${escapeHtml(item.expiry)}${item.qty ? ` · ${escapeHtml(item.qty)}` : ''}</p>
+              <div class="card-actions">
+                <div class="btn-group">
+                  ${guide ? `<button type="button" class="btn-sm btn-tip" data-action="open-guide-detail" data-id="${escapeHtml(guide.id)}">💡 식재료 보기</button>` : ''}
+                </div>
+                <div class="btn-group">
+                  <button type="button" class="btn-sm btn-soft" data-action="open-ing-modal" data-id="${escapeHtml(item.id)}">수정</button>
+                  <button type="button" class="btn-sm btn-consume" data-action="delete-ing" data-id="${escapeHtml(item.id)}">✓ 소진완료</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderFridgeTab() {
+        const urgent = state.ingredients.filter(i => daysLeft(i.expiry) <= 3).sort((a, b) => daysLeft(a.expiry) - daysLeft(b.expiry));
+        const alertEl = document.getElementById('fridge-alert-container');
+        const filterEl = document.getElementById('fridge-filter-container');
+
+        if (alertEl) {
+          alertEl.innerHTML = urgent.length > 0 ? `
+            <button type="button" class="alert-banner" data-action="fridge-filter" data-value="임박·만료">
+              <div class="alert-banner-left">
+                <div class="alert-icon">🔔</div>
+                <div style="min-width:0;">
+                  <div class="alert-title">유통기한 임박·만료 재료 ${urgent.length}개!</div>
+                  <div class="alert-desc">${urgent.slice(0, 3).map(u => escapeHtml(u.name)).join(', ')}${urgent.length > 3 ? ' 외' : ''}</div>
+                </div>
+              </div>
+              <span style="font-size:12px; font-weight:800; color:#b45309; flex-shrink:0;">확인 →</span>
+            </button>
+          ` : '';
+          alertEl.classList.toggle('hidden', urgent.length === 0);
+        }
+
+        const counts = {
+          '전체': state.ingredients.length,
+          '냉장': state.ingredients.filter(i => i.location === '냉장').length,
+          '냉동': state.ingredients.filter(i => i.location === '냉동').length,
+          '실온': state.ingredients.filter(i => i.location === '실온').length,
+          '임박·만료': urgent.length
+        };
+        if (filterEl) {
+          filterEl.innerHTML = Object.keys(counts).map(f =>
+            `<button type="button" class="chip ${state.fridgeFilter === f ? 'active' : ''}" data-action="fridge-filter" data-value="${f}">${f} (${counts[f]})</button>`
+          ).join('');
+        }
+        renderFridgeList();
+      }
+
+      // =====================================================================
+      // 6. 탭 2: 추천
+      // =====================================================================
+      function renderRecommendTab() {
+        if (!state.recipes.length) {
+          return `
+            <div class="empty-state">
+              <h3>등록된 내 레시피가 없어요</h3>
+              <p>레시피를 추가하면 냉장고 재료와 자동 매칭해 드려요.</p>
+              <button type="button" class="btn-primary" style="margin-top:14px;" data-action="open-recipe-modal">첫 레시피 등록하기</button>
+            </div>
+          `;
+        }
+        const allEvals = state.recipes.map(evaluateRecipe);
+        const readyCnt = allEvals.filter(e => e.canCookNow).length;
+        const missCnt = allEvals.filter(e => !e.canCookNow).length;
+        const expCnt = allEvals.filter(e => e.expiringUsed.length > 0).length;
+
+        const filtered = allEvals
+          .filter(e => {
+            if (state.recommendStatus === '✅ 바로 가능') return e.canCookNow;
+            if (state.recommendStatus === '⚠️ 재료 부족') return !e.canCookNow;
+            if (state.recommendStatus === '🔥 임박 소진') return e.expiringUsed.length > 0;
+            return true;
+          })
+          .sort((a, b) => {
+            if (b.expiringUsed.length !== a.expiringUsed.length) return b.expiringUsed.length - a.expiringUsed.length;
+            if (Number(b.canCookNow) !== Number(a.canCookNow)) return Number(b.canCookNow) - Number(a.canCookNow);
+            if (a.missing.length !== b.missing.length) return a.missing.length - b.missing.length;
+            return b.matchPercent - a.matchPercent;
+          });
+
+        const statuses = ['전체 보기', '✅ 바로 가능', '⚠️ 재료 부족', '🔥 임박 소진'];
+
+        return `
+          <div class="stat-grid-3">
+            <button type="button" class="stat-card ${state.recommendStatus === '✅ 바로 가능' ? 'active' : ''}" data-action="recommend-status" data-value="✅ 바로 가능">
+              <span>바로 가능</span><strong>${readyCnt}</strong>
+            </button>
+            <button type="button" class="stat-card ${state.recommendStatus === '⚠️ 재료 부족' ? 'active' : ''}" data-action="recommend-status" data-value="⚠️ 재료 부족">
+              <span>재료 부족</span><strong>${missCnt}</strong>
+            </button>
+            <button type="button" class="stat-card ${state.recommendStatus === '🔥 임박 소진' ? 'active' : ''}" data-action="recommend-status" data-value="🔥 임박 소진">
+              <span>임박 소진</span><strong>${expCnt}</strong>
+            </button>
+          </div>
+
+          <div class="chip-row no-scrollbar">
+            ${statuses.map(st => `<button type="button" class="chip ${state.recommendStatus === st ? 'active-primary' : ''}" data-action="recommend-status" data-value="${st}">${st}</button>`).join('')}
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${filtered.length === 0 ? `
+              <div class="empty-state"><h3>해당 조건의 요리가 없어요</h3><p>다른 상태 필터를 선택해 보세요.</p></div>
+            ` : filtered.map(ev => {
+              const { recipe, owned, missing, expiringUsed, canCookNow } = ev;
+              const df = diffInfo(recipe.difficulty);
+              const allInCart = areAllMissingInCart(missing);
+              return `
+                <div class="card ${expiringUsed.length ? 'expiring' : ''}">
+                  <div style="cursor:pointer;" data-action="open-recipe-detail" data-id="${escapeHtml(recipe.id)}">
+                    <div class="badge-row">
+                      ${canCookNow
+                        ? '<span class="badge b-ready">✅ 바로 가능</span>'
+                        : `<span class="badge b-missing">⚠️ 재료 ${missing.length}개 부족</span>`}
+                      ${expiringUsed.length ? `<span class="badge b-expiring">🔥 임박 재료: ${expiringUsed.map(x => escapeHtml(x.name)).join(', ')}</span>` : ''}
+                    </div>
+                    <h3 class="card-title">${escapeHtml(recipe.name)}</h3>
+                    <p class="card-meta">난이도 <span style="color:#f59e0b; letter-spacing:1px;">${df.stars}</span></p>
+                    <p class="card-meta" style="margin-top:5px;">
+                      ${missing.length > 0
+                        ? `<span style="color:var(--orange-text); font-weight:700;">부족: ${missing.map(m => `${escapeHtml(m.name)}${formatMeasure(m) ? ` ${escapeHtml(formatMeasure(m))}` : ''}`).join(', ')}</span>`
+                        : `<span style="color:var(--primary-dark); font-weight:700;">재료: ${owned.map(o => escapeHtml(o.ing.name)).join(', ')} · 100% 준비 완료</span>`}
+                      ${missing.length > 0 && owned.length > 0 ? ` / 보유: ${owned.map(o => escapeHtml(o.ing.name)).join(', ')}` : ''}
+                    </p>
+                  </div>
+                  ${missing.length > 0 ? `
+                    <button type="button" class="btn-cart-add ${allInCart ? 'in-cart' : ''}" data-action="${allInCart ? 'open-cart' : 'add-missing-cart'}" data-id="${escapeHtml(recipe.id)}">
+                      ${allInCart ? '✓ 장보기에 담김' : `🛒 부족 재료 담기 (${missing.length}개)`}
+                    </button>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // =====================================================================
+      // 7. 탭 3: 레시피
+      // =====================================================================
+      function renderSlimCalendarBar() {
+        const now = getToday();
+        const curY = now.getFullYear(), curM = now.getMonth() + 1;
+        let thisMonthCount = 0;
+        state.recipes.forEach(r => {
+          r.cookLogs.forEach(l => {
+            if (!l.date) return;
+            const [ly, lm] = l.date.split('-').map(Number);
+            if (ly === curY && lm === curM) thisMonthCount++;
+          });
+        });
+
+        return `
+          <button type="button" class="slim-cal-bar" data-action="open-cal-popup">
+            <span class="slim-cal-left">
+              <span>🍳</span>
+              <span>이번 달 요리 <span style="color:var(--primary);">${thisMonthCount}회</span></span>
+            </span>
+            <span class="slim-cal-right">달력 보기 ›</span>
+          </button>
+        `;
+      }
+
+      function renderRecipeList() {
+        const listEl = document.getElementById('recipe-list-container');
+        if (!listEl) return;
+        const studyOn = state.settings.studyModeEnabled;
+        const q = norm(state.recipeSearch);
+        const list = state.recipes
+          .filter(r => state.recipeCategory === '전체' || r.category === state.recipeCategory)
+          .filter(r => !q || norm(r.name).includes(q) || r.ingredients.some(i => norm(i.name).includes(q)));
+
+        listEl.innerHTML = list.length === 0 ? `
+          <div class="empty-state">
+            <h3>등록된 레시피가 없어요</h3>
+            <p>우측 상단 '+ 추가' 버튼으로 나만의 레시피를 기록해 보세요.</p>
+          </div>
+        ` : list.map(r => {
+          const ev = evaluateRecipe(r);
+          const df = diffInfo(r.difficulty);
+          const allInCart = areAllMissingInCart(ev.missing);
+          return `
+            <div class="card">
+              <div style="cursor:pointer;" data-action="open-recipe-detail" data-id="${escapeHtml(r.id)}">
+                <div class="badge-row">
+                  <span class="badge b-neutral">${escapeHtml(r.category)}</span>
+                  ${studyOn ? getMasteryBadge(r.cookLogs.length) : ''}
+                  ${ev.canCookNow
+                    ? '<span class="badge b-ready">✅ 바로 가능</span>'
+                    : `<span class="badge b-missing">⚠️ 재료 ${ev.missing.length}개 부족</span>`}
+                </div>
+                <h3 class="card-title">${escapeHtml(r.name)}</h3>
+                <p class="card-meta">난이도 <span style="color:#f59e0b; letter-spacing:1px;">${df.stars}</span></p>
+                <p class="card-meta" style="margin-top:4px;">
+                  ${ev.missing.length > 0
+                    ? `<span style="color:var(--orange-text); font-weight:700;">부족: ${ev.missing.map(m => `${escapeHtml(m.name)}${formatMeasure(m) ? ` ${escapeHtml(formatMeasure(m))}` : ''}`).join(', ')}</span>`
+                    : `재료: ${r.ingredients.map(i => escapeHtml(i.name)).join(', ')}`}
+                  ${ev.missing.length > 0 && ev.owned.length > 0 ? ` / 보유: ${ev.owned.map(o => escapeHtml(o.ing.name)).join(', ')}` : ''}
+                </p>
+              </div>
+              ${ev.missing.length > 0 ? `
+                <button type="button" class="btn-cart-add ${allInCart ? 'in-cart' : ''}" data-action="${allInCart ? 'open-cart' : 'add-missing-cart'}" data-id="${escapeHtml(r.id)}">
+                  ${allInCart ? '✓ 장보기에 담김' : `🛒 부족 재료 담기 (${ev.missing.length}개)`}
+                </button>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderRecipesTab() {
+        const studyOn = state.settings.studyModeEnabled;
+        const counts = {};
+        RECIPE_CATS.forEach(c => { counts[c] = c === '전체' ? state.recipes.length : state.recipes.filter(r => r.category === c).length; });
+
+        const studyEl = document.getElementById('recipe-study-container');
+        const catEl = document.getElementById('recipe-cat-container');
+        if (studyEl) {
+          studyEl.innerHTML = studyOn ? renderSlimCalendarBar() : '';
+          studyEl.classList.toggle('hidden', !studyOn);
+        }
+        if (catEl) {
+          catEl.innerHTML = RECIPE_CATS.map(c => `<button type="button" class="chip ${state.recipeCategory === c ? 'active-primary' : ''}" data-action="recipe-cat" data-value="${c}">${c} (${counts[c]})</button>`).join('');
+        }
+        renderRecipeList();
+      }
+
+      // =====================================================================
+      // 8. 탭 4: 식재료 도감 & 공부 노트
+      // =====================================================================
+      function renderGuideList() {
+        const listEl = document.getElementById('guide-list-container');
+        if (!listEl) return;
+        const all = getAllGuides();
+        const q = norm(state.guideSearch);
+        const list = all
+          .filter(g => state.guideCategory === '전체' || g.category === state.guideCategory)
+          .filter(g => !state.guideOnlyOwned || isOwnedInFridge(g))
+          .filter(g => !state.guideOnlyNoted || getNotes(g.id).length > 0)
+          .filter(g => !q || norm(g.name).includes(q) || (g.keywords || []).some(k => norm(k).includes(q)) || norm(g.tip).includes(q) || getNotes(g.id).some(n => norm(n.text).includes(q)));
+
+        listEl.innerHTML = list.length === 0 ? `
+          <div class="empty-state"><h3>조건에 맞는 식재료가 없어요</h3><p>검색어나 필터를 바꾸거나 '+ 식재료 추가'로 직접 등록해 보세요.</p></div>
+        ` : list.map(g => {
+          const owned = isOwnedInFridge(g);
+          const notes = getNotes(g.id);
+          const noteCnt = notes.length;
+          return `
+            <div class="card ${owned ? 'owned-hl' : ''}" style="cursor:pointer;" data-action="open-guide-detail" data-id="${escapeHtml(g.id)}">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+                  <span style="font-size:26px; line-height:1;">${escapeHtml(g.emoji || '🥬')}</span>
+                  <div style="min-width:0;">
+                    <div style="font-size:15.5px; font-weight:800;">${escapeHtml(g.name)}</div>
+                    <div style="font-size:11.5px; color:var(--text-sub); margin-top:2px;">${escapeHtml(g.category)} · 권장 ${escapeHtml(g.loc)} ${g.days}일</div>
+                  </div>
+                </div>
+                <div class="badge-row" style="justify-content:flex-end;">
+                  ${owned ? '<span class="badge b-owned">냉장고 보유중</span>' : ''}
+                  ${noteCnt > 0 ? `<span class="badge b-note">📝 노트 ${noteCnt}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderGuideTab() {
+        const filterEl = document.getElementById('guide-filter-container');
+        if (filterEl) {
+          filterEl.innerHTML = `
+            <div class="chip-row no-scrollbar">
+              ${GUIDE_CATS.map(c => `<button type="button" class="chip ${state.guideCategory === c ? 'active' : ''}" data-action="guide-cat" data-value="${c}">${c}</button>`).join('')}
+            </div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+              <button type="button" class="toggle-pill ${state.guideOnlyOwned ? 'on' : ''}" data-action="toggle-guide-owned">🧊 냉장고 보유중만</button>
+              <button type="button" class="toggle-pill ${state.guideOnlyNoted ? 'on' : ''}" data-action="toggle-guide-noted">📝 공부 노트만</button>
+            </div>
+          `;
+        }
+        renderGuideList();
+      }
+
+      // =====================================================================
+      // 9. 탭 5: 알림 · 설정 · 백업
+      // =====================================================================
+      function renderAlertsTab() {
+        const urgent = state.ingredients.filter(i => daysLeft(i.expiry) <= 7).sort((a, b) => daysLeft(a.expiry) - daysLeft(b.expiry));
+        const reminder = getBackupReminderInfo();
+        const stats = state.storageStats || { photoCount: 0, photoBytes: 0, textBytes: 0 };
+        const textMB = (stats.textBytes / (1024 * 1024)).toFixed(2);
+        const photoMB = (stats.photoBytes / (1024 * 1024)).toFixed(2);
+        const totalMBNum = (stats.textBytes + stats.photoBytes) / (1024 * 1024);
+        const gaugePct = Math.min(100, Math.max(4, Math.round((totalMBNum / 50) * 100)));
+        const lastBackupLabel = state.settings.lastBackupAt
+          ? new Date(state.settings.lastBackupAt).toLocaleDateString('ko-KR')
+          : '기록 없음';
+
+        return `
+          ${reminder.needed ? `
+            <div class="backup-reminder-banner">
+              <div style="min-width:0;">
+                <div style="font-size:13.5px; font-weight:800; color:#78350f;">${escapeHtml(reminder.text)}</div>
+                <div style="font-size:11.5px; color:#b45309; margin-top:2px;">카톡·드라이브로 한 번에 백업해 두세요.</div>
+              </div>
+              <button type="button" class="btn-primary" style="min-height:36px; padding:6px 12px; font-size:12px; flex-shrink:0;" data-action="backup-full-share">지금 백업</button>
+            </div>
+          ` : ''}
+
+          <div class="card">
+            <div class="switch-row">
+              <div>
+                <div style="font-size:14.5px; font-weight:800;">📚 요리 공부 기능 표시</div>
+                <div style="font-size:11.5px; color:var(--text-sub); margin-top:2px;">레시피 숙련도 배지, 조리 횟수, 월간 스탬프 달력 바 ON/OFF</div>
+              </div>
+              <button type="button" class="switch-btn ${state.settings.studyModeEnabled ? 'on' : ''}" data-action="toggle-study-mode" aria-label="요리 공부 기능 토글">
+                <span class="switch-knob"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">🔔 유통기한 7일 이내 알림 (${urgent.length}개)</h3>
+            ${urgent.length === 0 ? `<p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">현재 7일 이내 임박하거나 만료된 재료가 없습니다.</p>` : `
+              <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px;">
+                ${urgent.map(u => {
+                  const dl = daysLeft(u.expiry);
+                  const txt = dl < 0 ? `만료 ${Math.abs(dl)}일 경과` : dl === 0 ? '오늘 만료' : `D-${dl}`;
+                  return `
+                    <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-radius:10px; background:${dl <= 0 ? 'var(--red-soft)' : 'var(--amber-soft)'};">
+                      <span style="font-size:13px; font-weight:700;">${escapeHtml(u.name)} <span style="font-weight:400; color:var(--text-sub);">(${escapeHtml(u.expiry)})</span></span>
+                      <span class="badge ${dl <= 0 ? 'b-expired' : 'b-expiring'}">${txt}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+            <button type="button" class="btn-primary" style="width:100%; font-size:13px;" data-action="download-ics">📅 1주일 전 캘린더 알림 (.ics) 저장</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+              <h3 style="font-size:15px; font-weight:800;">💾 데이터 안전 백업</h3>
+              <span class="badge ${state.settings.persistentGranted ? 'b-fresh' : 'b-neutral'}">
+                ${state.settings.persistentGranted ? '🛡️ 영구 저장 보호중' : '기본 저장 모드'}
+              </span>
+            </div>
+
+            <div class="storage-gauge">
+              <div style="display:flex; justify-content:space-between; gap:8px; font-weight:700;">
+                <span>텍스트 ${textMB}MB · 사진 ${stats.photoCount}장 (${photoMB}MB)</span>
+                <span>최근 백업: ${escapeHtml(lastBackupLabel)}</span>
+              </div>
+              <div class="storage-bar-bg">
+                <div class="storage-bar-fill" style="width:${gaugePct}%;"></div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button type="button" class="btn-primary" style="width:100%; font-size:13px;" data-action="backup-full-share">
+                📤 전체 백업 · 공유 (텍스트+사진)
+              </button>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button type="button" class="btn-secondary" style="font-size:12.5px;" data-action="export-json">📄 가벼운 백업 (텍스트만)</button>
+                <button type="button" class="btn-secondary" style="font-size:12.5px;" data-action="import-json">📥 백업 파일 불러오기 (복원)</button>
+              </div>
+              <button type="button" class="btn-soft btn-sm" style="width:100%; justify-content:center; min-height:38px;" data-action="copy-json-backup">📋 텍스트 백업 JSON 복사 (다운로드 차단 시)</button>
+              <button type="button" class="btn-soft btn-sm" style="width:100%; justify-content:center; min-height:38px;" data-action="refresh-pwa-cache">🔄 앱 최신 버전 새로고침 (PWA 캐시 갱신)</button>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button type="button" class="btn-soft btn-sm" style="justify-content:center; min-height:38px;" data-action="ask-reset-sample">🔄 샘플 초기화</button>
+                <button type="button" class="btn-danger-soft btn-sm" style="justify-content:center; min-height:38px;" data-action="ask-clear-all">🗑️ 전체 비우기</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // =====================================================================
+      // 10. 모달 렌더링 & 라이트박스
+      // =====================================================================
+      function cleanupUnsavedDraftPhotos() {
+        if (!state.modal || state.modal.type !== 'guide-detail') return;
+        const drafts = Array.isArray(state.modal.draftPhotoIds) ? state.modal.draftPhotoIds : [];
+        if (!drafts.length) return;
+        let removedAny = false;
+        drafts.forEach(pid => {
+          const isSaved = Object.values(state.studyNotes).some(arr =>
+            Array.isArray(arr) && arr.some(n => Array.isArray(n.photoIds) && n.photoIds.includes(pid))
+          );
+          if (!isSaved) {
+            deletePhotoRecord(pid);
+            removedAny = true;
+          }
+        });
+        state.modal.draftPhotoIds = [];
+        if (removedAny) refreshStorageStats();
+      }
+
+      function renderLiveGuideBox(g) {
+        if (!g) return '';
+        return `
+          <div class="live-tip-box">
+            <div style="font-size:12.5px; font-weight:800; color:var(--primary-dark); margin-bottom:4px;">💡 ${escapeHtml(g.emoji)} ${escapeHtml(g.name)} 추천 보관법 (${escapeHtml(g.loc)} · ${g.days}일)</div>
+            <div style="font-size:12px; color:#065f46; margin-bottom:8px;">${escapeHtml(g.tip)}</div>
+            <button type="button" class="btn-sm btn-primary" style="min-height:32px; font-size:12px;" data-action="apply-live-guide" data-loc="${escapeHtml(g.loc)}" data-days="${g.days}">추천 보관위치·기한 자동 적용</button>
+          </div>
+        `;
+      }
+
+      function renderIngRowHtml(r, idx) {
+        const selVal = UNITS.includes(r.unit || '') ? (r.unit || '') : '';
+        return `
+          <div class="ing-row" data-row-idx="${idx}">
+            <input type="text" class="form-input rec-ing-name" placeholder="재료명" value="${escapeHtml(r.name || '')}" />
+            <input type="text" class="form-input rec-ing-amt" placeholder="수량" value="${escapeHtml(r.amount || '')}" />
+            <select class="form-select rec-ing-unit">
+              ${UNITS.map(u => `<option value="${u}" ${selVal === u ? 'selected' : ''}>${u || '단위'}</option>`).join('')}
+            </select>
+            <button type="button" class="ing-row-del" data-action="del-ing-row" data-idx="${idx}">✕</button>
+          </div>
+        `;
+      }
+
+      function readRecipeRowsFromDom() {
+        const rows = [];
+        document.querySelectorAll('#rec-ing-rows .ing-row').forEach(el => {
+          const name = (el.querySelector('.rec-ing-name')?.value || '').trim();
+          const amount = (el.querySelector('.rec-ing-amt')?.value || '').trim();
+          const unit = el.querySelector('.rec-ing-unit')?.value || '';
+          rows.push({ name, amount, unit });
+        });
+        return rows;
+      }
+
+      function snapshotRecipeDraft() {
+        if (!state.modal || state.modal.type !== 'recipe-form') return;
+        const n = document.getElementById('rec-name');
+        const c = document.getElementById('rec-cat');
+        const s = document.getElementById('rec-steps');
+        const m = document.getElementById('rec-memo');
+        if (n) state.modal.draftName = n.value;
+        if (c) state.modal.draftCat = c.value;
+        if (s) state.modal.draftSteps = s.value;
+        if (m) state.modal.draftMemo = m.value;
+        state.modal.rows = readRecipeRowsFromDom();
+      }
+
+      function renderModal() {
+        const root = document.getElementById('modal-root');
+        if (!state.modal) { root.innerHTML = ''; return; }
+        const m = state.modal;
+        let inner = '';
+
+        if (m.type === 'cart') {
+          const items = state.shoppingList;
+          const checkedCount = items.filter(i => i.checked).length;
+
+          inner = `
+            <div class="modal-header">
+              <h2 class="modal-title">🛒 장보기 목록 (${items.length})</h2>
+              <button type="button" class="modal-close" data-action="close-modal">✕</button>
+            </div>
+
+            <div class="cart-add-row">
+              <input type="text" id="cart-manual-input" class="form-input" placeholder="우유, 키친타월 등 직접 입력" autocomplete="off" />
+              <button type="button" class="btn-primary" style="min-height:40px; padding:0 14px; font-size:13px;" data-action="cart-manual-add">＋ 추가</button>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+              ${items.length === 0 ? `
+                <div class="empty-state" style="padding:26px 14px;">
+                  <h3>장보기 목록이 비어 있어요</h3>
+                  <p>레시피에서 부족 재료를 담거나 위 입력창에 직접 추가해 보세요.</p>
+                </div>
+              ` : items.map(item => `
+                <div class="cart-item">
+                  <label class="cart-item-left">
+                    <input type="checkbox" class="cart-checkbox" data-action="cart-toggle" data-id="${escapeHtml(item.id)}" ${item.checked ? 'checked' : ''} />
+                    <span style="font-size:14px; font-weight:700; ${item.checked ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">
+                      ${escapeHtml(item.name)}${item.measure ? ` <span style="font-weight:500; color:var(--text-sub);">${escapeHtml(item.measure)}</span>` : ''}
+                    </span>
+                  </label>
+                  <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+                    <span class="cart-source-pill" title="${escapeHtml((item.sources || []).join(', '))}">${escapeHtml((item.sources || ['직접 입력']).join(', '))}</span>
+                    <button type="button" class="cart-del-btn" data-action="cart-delete-one" data-id="${escapeHtml(item.id)}" aria-label="항목 삭제">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <button type="button" class="btn-primary" style="width:100%;" data-action="cart-to-fridge" ${checkedCount === 0 ? 'disabled' : ''}>
+              선택 ${checkedCount}개 냉장고에 넣기
+            </button>
+            <p style="font-size:11.5px; color:var(--text-muted); text-align:center; margin-top:7px;">
+              * 보관법·유통기한이 자동 계산되어 냉장고에 등록됩니다.
+            </p>
+            ${checkedCount > 0 ? `
+              <div style="text-align:center; margin-top:8px;">
+                <button type="button" style="font-size:12px; font-weight:700; color:var(--text-sub); text-decoration:underline;" data-action="cart-delete-checked">선택 항목만 삭제 (생필품 등)</button>
+              </div>
+            ` : ''}
+          `;
+        }
+
+        else if (m.type === 'ing-form') {
+          const item = m.id ? state.ingredients.find(x => x.id === m.id) : null;
+          const initName = item ? item.name : (m.prefillName || '');
+          const initLoc = item ? item.location : (m.prefillLoc || '냉장');
+          const initQty = item ? (item.qty || '') : '';
+          const initExp = item ? item.expiry : (m.prefillExp || addDays(7));
+          const initMemo = item ? (item.memo || '') : '';
+          const matched = findGuideByName(initName);
+
+          inner = `
+            <div class="modal-header">
+              <h2 class="modal-title">${item ? '재료 수정' : '재료 추가'}</h2>
+              <button type="button" class="modal-close" data-action="close-modal">✕</button>
+            </div>
+            <div class="form-group">
+              <label class="form-label">재료명 <span style="color:var(--red);">*</span></label>
+              <input type="text" id="ing-name" class="form-input" placeholder="예: 달걀, 양파, 두부" value="${escapeHtml(initName)}" data-input="ing-live-match" />
+              <div id="live-guide-wrap">${renderLiveGuideBox(matched)}</div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">보관 위치</label>
+                <select id="ing-loc" class="form-select">
+                  ${['냉장', '냉동', '실온'].map(l => `<option value="${l}" ${initLoc === l ? 'selected' : ''}>${l}</option>`).join('')}
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">수량 / 단위</label>
+                <input type="text" id="ing-qty" class="form-input" placeholder="예: 1모, 300g" value="${escapeHtml(initQty)}" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">유통기한 <span style="color:var(--red);">*</span></label>
+              <input type="date" id="ing-exp" class="form-input" value="${escapeHtml(initExp)}" />
+              <div class="quick-days">
+                ${[3, 7, 14, 30].map(d => `<button type="button" class="quick-day-btn" data-action="quick-day" data-days="${d}">+${d}일</button>`).join('')}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">메모 (선택)</label>
+              <input type="text" id="ing-memo" class="form-input" placeholder="예: 개봉함, 반만 사용" value="${escapeHtml(initMemo)}" />
+            </div>
+            ${item ? `
+              <button type="button" class="btn-sm btn-consume" style="width:100%; justify-content:center; min-height:38px; margin-bottom:4px;" data-action="delete-ing" data-id="${escapeHtml(item.id)}">✓ 이 재료 소진완료 처리하기</button>
+            ` : ''}
+            <div class="modal-footer">
+              <button type="button" class="btn-secondary" data-action="close-modal">취소</button>
+              <button type="button" class="btn-primary" data-action="save-ing" data-id="${escapeHtml(m.id || '')}">저장하기</button>
+            </div>
+          `;
+        }
+
+        else if (m.type === 'recipe-form') {
+          const rec = m.id ? state.recipes.find(x => x.id === m.id) : null;
+          const curDiff = m.difficulty || (rec ? rec.difficulty : 2);
+          const df = diffInfo(curDiff);
+          const rows = m.rows || (rec && rec.ingredients.length ? rec.ingredients.map(i => ({ ...i })) : [{ name: '', amount: '', unit: 'g' }]);
+
+          inner = `
+            <div class="modal-header">
+              <h2 class="modal-title">${rec ? '레시피 수정' : '레시피 추가'}</h2>
+              <button type="button" class="modal-close" data-action="close-modal">✕</button>
+            </div>
+            <div class="form-group">
+              <label class="form-label">요리명 <span style="color:var(--red);">*</span></label>
+              <input type="text" id="rec-name" class="form-input" placeholder="예: 토마토 달걀볶음" value="${escapeHtml(m.draftName !== undefined ? m.draftName : (rec ? rec.name : ''))}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">분류</label>
+              <select id="rec-cat" class="form-select">
+                ${['한식', '양식', '중식', '일식', '기타'].map(c => `<option value="${c}" ${(m.draftCat || (rec ? rec.category : '한식')) === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">난이도 (별 1~5개)</label>
+              <div class="star-picker">
+                <div>
+                  ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star-btn ${n <= curDiff ? 'active' : ''}" data-action="pick-diff" data-level="${n}">★</button>`).join('')}
+                </div>
+                <span style="font-size:12.5px; font-weight:700; color:var(--amber);">${df.level}점 · ${df.label}</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <label class="form-label" style="margin:0;">재료 및 정확한 계량 <span style="color:var(--red);">*</span></label>
+                <button type="button" class="btn-sm btn-tip" data-action="add-ing-row">＋ 재료 행 추가</button>
+              </div>
+              <div id="rec-ing-rows">
+                ${rows.map((r, idx) => renderIngRowHtml(r, idx)).join('')}
+              </div>
+              ${state.ingredients.length > 0 ? `
+                <div style="margin-top:8px;">
+                  <div style="font-size:11px; color:var(--text-muted); margin-bottom:5px;">내 냉장고 재료 원터치 추가:</div>
+                  <div class="chip-row no-scrollbar">
+                    ${state.ingredients.map(fi => `<button type="button" class="chip" style="min-height:30px; font-size:11.5px;" data-action="quick-add-rec-ing" data-name="${escapeHtml(fi.name)}">＋ ${escapeHtml(fi.name)}</button>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+            <div class="form-group">
+              <label class="form-label">조리 순서</label>
+              <textarea id="rec-steps" class="form-textarea" placeholder="1. 재료를 손질합니다.&#10;2. 팬에 볶아 완성합니다.">${escapeHtml(m.draftSteps !== undefined ? m.draftSteps : (rec ? rec.steps : ''))}</textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">메모 (불 조절, 대체 재료 등)</label>
+              <textarea id="rec-memo" class="form-textarea" style="min-height:66px;" placeholder="예: 불은 약불 유지">${escapeHtml(m.draftMemo !== undefined ? m.draftMemo : (rec ? rec.memo : ''))}</textarea>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn-secondary" data-action="close-modal">취소</button>
+              <button type="button" class="btn-primary" data-action="save-recipe" data-id="${escapeHtml(m.id || '')}">저장하기</button>
+            </div>
+          `;
+        }
+
+        else if (m.type === 'recipe-detail') {
+          const rec = state.recipes.find(x => x.id === m.id);
+          if (!rec) { state.modal = null; root.innerHTML = ''; return; }
+          const ev = evaluateRecipe(rec);
+          const df = diffInfo(rec.difficulty);
+          const studyOn = state.settings.studyModeEnabled;
+          const lastLog = rec.cookLogs.length ? rec.cookLogs[rec.cookLogs.length - 1] : null;
+          const allInCart = areAllMissingInCart(ev.missing);
+
+          inner = `
+            <div class="modal-header">
+              <div>
+                <div class="badge-row" style="margin-bottom:5px;">
+                  <span class="badge b-neutral">${escapeHtml(rec.category)}</span>
+                  ${studyOn ? getMasteryBadge(rec.cookLogs.length) : ''}
+                </div>
+                <h2 class="modal-title">${escapeHtml(rec.name)}</h2>
+              </div>
+              <button type="button" class="modal-close" data-action="close-modal">✕</button>
+            </div>
+
+            ${ev.missing.length > 0 ? `
+              <div class="missing-box" style="margin-bottom:12px;">
+                <div style="font-weight:800; margin-bottom:4px;">⚠️ 재료 ${ev.missing.length}개가 부족해요!</div>
+                <div>${ev.missing.map(x => `${escapeHtml(x.name)}${formatMeasure(x) ? ` (${escapeHtml(formatMeasure(x))})` : ''}`).join(', ')}</div>
+                <button type="button" class="btn-cart-add ${allInCart ? 'in-cart' : ''}" style="margin-top:9px;" data-action="${allInCart ? 'open-cart' : 'add-missing-cart'}" data-id="${escapeHtml(rec.id)}">
+                  ${allInCart ? '✓ 장보기에 담김 (목록 보기)' : `🛒 부족 재료 담기 (${ev.missing.length}개)`}
+                </button>
+              </div>
+            ` : `<div class="ready-box" style="margin-bottom:12px;">✅ 모든 재료가 냉장고에 있어요! 지금 바로 요리할 수 있습니다.</div>`}
+
+            ${studyOn && lastLog && lastLog.memo ? `
+              <div class="postit-box" style="margin-bottom:12px;">
+                <div style="font-size:12px; font-weight:800; margin-bottom:3px;">📌 지난번 다짐 (${rec.cookLogs.length}회차 · ${escapeHtml(lastLog.date)})</div>
+                <div style="font-size:13px; font-weight:600;">${escapeHtml(lastLog.memo)}</div>
+              </div>
+            ` : ''}
+
+            <p class="card-meta" style="margin-bottom:12px;">난이도 <span style="color:#f59e0b; letter-spacing:1px;">${df.stars}</span> (${df.label})</p>
+
+            <div class="form-group">
+              <div class="form-label">재료 목록 (터치하면 식재료 보관법·공부 노트 확인)</div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                ${rec.ingredients.map(ing => {
+                  const has = state.ingredients.some(f => namesMatch(f.name, ing.name));
+                  const guide = findGuideByName(ing.name);
+                  const noteCnt = guide ? getNotes(guide.id).length : 0;
+                  const meas = formatMeasure(ing);
+                  return `
+                    <button type="button" class="measure-item" ${guide ? `data-action="open-guide-detail" data-id="${escapeHtml(guide.id)}"` : ''}>
+                      <span style="display:flex; align-items:center; gap:6px; font-weight:700;">
+                        <span>${has ? '✅' : '❌'}</span>
+                        <span>${escapeHtml(ing.name)}</span>
+                        ${noteCnt > 0 ? `<span class="badge b-note">📖 노트 ${noteCnt}</span>` : ''}
+                      </span>
+                      <span style="font-size:12.5px; color:var(--text-sub);">${meas ? escapeHtml(meas) : (has ? '보유' : '부족')}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${rec.steps ? `
+              <div class="form-group">
+                <div class="form-label">조리 순서</div>
+                <div class="card" style="background:#f9fafb; white-space:pre-line; font-size:13.5px; line-height:1.6;">${escapeHtml(rec.steps)}</div>
+              </div>
+            ` : ''}
+
+            ${rec.memo ? `
+              <div class="form-group">
+                <div class="form-label">📝 레시피 메모</div>
+                <div class="recipe-memo-box">${escapeHtml(rec.memo)}</div>
+              </div>
+            ` : ''}
+
+            ${studyOn && rec.cookLogs.length > 0 ? `
+              <details class="card" style="margin-bottom:12px; background:#f9fafb;">
+                <summary style="font-size:13px; font-weight:800; cursor:pointer;">📜 과거 조리 기록 (${rec.cookLogs.length}회)</summary>
+                <div style="display:flex; flex-direction:column; gap:7px; margin-top:10px;">
+                  ${rec.cookLogs.slice().reverse().map((l, i) => {
+                    const icon = l.rating === 'great' ? '🤩 완벽함' : l.rating === 'bad' ? '😅 아쉬움' : '🙂 괜찮음';
+                    return `<div style="padding:8px 10px; border-radius:10px; background:#fff; border:1px solid var(--border); font-size:12.5px;">
+                      <div style="font-weight:700; margin-bottom:2px;">${rec.cookLogs.length - i}회차 · ${escapeHtml(l.date)} · ${icon}</div>
+                      <div style="color:var(--text-sub);">${l.memo ? escapeHtml(l.memo) : '메모 없음'}</div>
+                    </div>`;
+                  }).join('')}
+                </div>
+              </details>
+            ` : ''}
+
+            <div style="display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:7px; margin-top:14px;">
+              <button type="button" class="btn-primary" data-action="open-cook-done" data-id="${escapeHtml(rec.id)}">🍳 요리 완료</button>
+              <button type="button" class="btn-secondary" data-action="open-recipe-modal" data-id="${escapeHtml(rec.id)}">수정</button>
+              <button type="button" class="btn-danger-soft" style="border-radius:12px; font-weight:700;" data-action="ask-delete-recipe" data-id="${escapeHtml(rec.id)}">삭제</button>
+            </div>
+          `;
+        }
+
+        else if (m.type === 'cook-done') {
+          const rec = state.recipes.find(x => x.id === m.id);
+          if (!rec) { state.modal = null; root.innerHTML = ''; return; }
+          const ev = evaluateRecipe(rec);
+          const studyOn = state.settings.studyModeEnabled;
+          const rating = m.rating || 'ok';
+
+          inner = `
+            <div class="modal-header">
+              <h2 class="modal-title">🍳 요리 완료: ${escapeHtml(rec.name)}</h2>
+              <button type="button" class="modal-close" data-action="close-modal">✕</button>
+            </div>
+            <div class="form-group">
+              <label class="form-label">다 쓴 냉장고 재료 정리 (체크한 재료 소진완료)</label>
+              ${ev.owned.length === 0 ? `<p style="font-size:12.5px; color:var(--text-muted);">연결된 냉장고 재료가 없습니다.</p>` : `
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  ${ev.owned.map(o => `
+                    <label style="display:flex; align-items:center; gap:8px; padding:9px 11px; border-radius:10px; background:#f9fafb; border:1px solid var(--border); font-size:13px;">
+                      <input type="checkbox" class="cook-used-chk" value="${escapeHtml(o.fridge.id)}" />
+                      <span style="font-weight:700;">${escapeHtml(o.fridge.name)}</span>
+                      <span style="font-size:11.5px; color:var(--text-muted);">(${escapeHtml(o.fridge.location)})</span>
+                    </label>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+            ${studyOn ? `
+              <div class="form-group">
+                <label class="form-label">오늘 요리 체감 평가</label>
+                <div class="rating-grid">
+                  <button type="button" class="rating-btn ${rating === 'bad' ? 'selected' : ''}" data-action="pick-rating" data-value="bad"><span style="font-size:20px;">😅</span><span>아쉬움</span></button>
+                  <button type="button" class="rating-btn ${rating === 'ok' ? 'selected' : ''}" data-action="pick-rating" data-value="ok"><span style="font-size:20px;">🙂</span><span>괜찮음</span></button>
+                  <button type="button" class="rating-btn ${rating === 'great' ? 'selected' : ''}" data-action="pick-rating" data-value="great"><span style="font-size:20px;">🤩</span><span>완벽함</span></button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">다음번 다짐 한 줄 메모 (선택)</label>
+                <input type="text" id="cook-memo" class="form-input" placeholder="예: 간장 반 스푼 줄이기, 불 1분 줄이기" />
+              </div>
+            ` : ''}
+            <div class="modal-footer">
+              <button type="button" class="btn-secondary" data-action="close-modal">취소</button>
+              <button type="button" class="btn-primary" data-action="confirm-cook-done" data-id="${escapeHtml(rec.id)}">완료 기록하기</button>
+            </div>
+          `;
+        }
+
+        else if (m.type === 'guide-detail') {
+          const g = getAllGuides().find(x => x.id === m.id);
+          if (!g) { state.modal = null; root.innerHTML = ''; return; }
+          const tab = m.subTab || 'storage';
+          const owned = isOwnedInFridge(g);
+          const notes = getNotes(g.id);
+          const tagFilter = m.tagFilter || '전체';
+          const filteredNotes = tagFilter === '전체' ? notes : notes.filter(n => n.tag === tagFilter);
+          const relatedRecipes = state.recipes.filter(r => r.ingredients.some(i => namesMatch(i.name, g.name) || (g.keywords || []).some(k => namesMatch(i.name, k))));
+          const editTip = m.editTipId ? notes.find(n => n.id === m.editTipId) : null;
+
+          inner = `
+            <div class="modal-header">
+              <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+                <span style="font-size:28px;">${escapeHtml(g.emoji || '🥬')}</span>
+                <div>
+                  <div class="badge-row">
+                    <h2 class="modal-title">${escapeHtml(g.name)}</h2>
+                    ${owned ? '<span class="badge b-owned">냉장고 보유중</span>' : ''}
+                  </div>
+                  <div style="font-size:11.5px; color:var(--text-sub);">${escapeHtml(g.category)} · 권장 ${escapeHtml(g.loc)} ${g.days}일</div>
+                </div>
+              </div>
+              <button type="button" class="modal-close" data-action="close-modal">✕</button>
+            </div>
+
+            <div class="segment-tabs">
+              <button type="button" class="segment-tab ${tab === 'storage' ? 'active' : ''}" data-action="guide-subtab" data-tab="storage">📦 보관·손질</button>
+              <button type="button" class="segment-tab ${tab === 'notes' ? 'active' : ''}" data-action="guide-subtab" data-tab="notes">📖 내 공부 노트 (${notes.length})</button>
+            </div>
+
+            ${tab === 'storage' ? `
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="guide-block g-how"><div class="guide-block-title">✅ 보관·손질법 (권장: ${escapeHtml(g.loc)} ${g.days}일)</div>${escapeHtml(g.tip)}</div>
+                <div class="guide-block g-avoid"><div class="guide-block-title">⚠️ 피해야 할 실수</div>${escapeHtml(g.avoid || '특이사항 없음')}</div>
+                <div class="guide-block g-spoil"><div class="guide-block-title">🚨 상한 신호</div>${escapeHtml(g.spoil || '냄새·변색·곰팡이 확인')}</div>
+                <button type="button" class="btn-primary" data-action="add-fridge-from-guide" data-id="${escapeHtml(g.id)}">＋ 냉장고에 바로 등록</button>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <button type="button" class="btn-secondary" data-action="open-guide-form" data-id="${escapeHtml(g.id)}">식재료 수정</button>
+                  <button type="button" class="btn-danger-soft" style="border-radius:12px; font-weight:700;" data-action="ask-delete-guide" data-id="${escapeHtml(g.id)}">삭제</button>
+                </div>
+              </div>
+            ` : `
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <strong style="font-size:14px;">내 공부 노트</strong>
+                  <button type="button" class="btn-sm btn-primary" style="min-height:34px;" data-action="toggle-tip-form">${m.showTipForm ? '닫기' : '＋ 팁 추가'}</button>
+                </div>
+
+                ${m.showTipForm ? `
+                  <div class="tip-form-box">
+                    <div class="form-group" style="margin-bottom:9px;">
+                      <label class="form-label">주제 태그</label>
+                      <select id="tip-tag" class="form-select" style="min-height:38px;">
+                        ${TIP_TAGS.map(t => `<option value="${t.id}" ${(editTip ? editTip.tag : '온도·시간') === t.id ? 'selected' : ''}>${t.id}</option>`).join('')}
+                      </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:9px;">
+                      <label class="form-label">공부한 내용</label>
+                      <textarea id="tip-text" class="form-textarea" style="min-height:70px;" placeholder="예: 끓는 물 6분 30초 = 반숙, 찬물 샤워 필수">${escapeHtml(m.draftTipText !== undefined ? m.draftTipText : (editTip ? editTip.text : ''))}</textarea>
+                    </div>
+                    <div class="form-group" style="margin-bottom:10px;">
+                      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                        <label class="form-label" style="margin:0;">사진 첨부 (최대 ${MAX_TIP_PHOTOS}장 · 자동 압축)</label>
+                        <button type="button" class="btn-sm btn-tip" data-action="pick-tip-photo" ${(m.draftPhotoIds || []).length >= MAX_TIP_PHOTOS ? 'disabled' : ''}>
+                          📷 사진 선택 (${(m.draftPhotoIds || []).length}/${MAX_TIP_PHOTOS})
+                        </button>
+                      </div>
+                      ${(m.draftPhotoIds || []).length > 0 ? `
+                        <div class="tip-draft-thumbs">
+                          ${(m.draftPhotoIds || []).map(pid => `
+                            <div class="tip-draft-thumb">
+                              <img data-photo-id="${escapeHtml(pid)}" alt="첨부 미리보기" />
+                              <button type="button" class="tip-draft-del" data-action="remove-draft-photo" data-photo-id="${escapeHtml(pid)}" aria-label="사진 제거">✕</button>
+                            </div>
+                          `).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+                    <button type="button" class="btn-primary" style="width:100%; min-height:38px;" data-action="save-tip" data-guide-id="${escapeHtml(g.id)}" data-tip-id="${escapeHtml(m.editTipId || '')}">${editTip ? '팁 수정 저장' : '팁 카드 저장'}</button>
+                  </div>
+                ` : ''}
+
+                <div class="chip-row no-scrollbar" style="margin-bottom:10px;">
+                  <button type="button" class="chip ${tagFilter === '전체' ? 'active' : ''}" data-action="tip-tag-filter" data-value="전체">전체</button>
+                  ${TIP_TAGS.map(t => `<button type="button" class="chip ${tagFilter === t.id ? 'active' : ''}" data-action="tip-tag-filter" data-value="${t.id}">${t.id}</button>`).join('')}
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  ${filteredNotes.length === 0 ? `<div class="empty-state" style="padding:22px 14px;"><p>아직 기록된 공부 노트가 없어요.<br/>위 '＋ 팁 추가' 버튼으로 배운 내용을 쌓아보세요!</p></div>` : filteredNotes.map(n => {
+                    const photoIds = Array.isArray(n.photoIds) ? n.photoIds : [];
+                    return `
+                      <div class="tip-card">
+                        <div class="tip-card-top">
+                          <div class="badge-row">
+                            <span class="badge ${tipTagCls(n.tag)}">${escapeHtml(n.tag)}</span>
+                            ${photoIds.length > 0 ? `<span class="badge b-note">📷 사진 ${photoIds.length}장</span>` : ''}
+                          </div>
+                          <div class="btn-group">
+                            <button type="button" class="btn-sm btn-soft" style="min-height:28px; padding:3px 8px; font-size:11px;" data-action="edit-tip" data-tip-id="${escapeHtml(n.id)}">수정</button>
+                            <button type="button" class="btn-sm btn-danger-soft" style="min-height:28px; padding:3px 8px; font-size:11px;" data-action="delete-tip" data-guide-id="${escapeHtml(g.id)}" data-tip-id="${escapeHtml(n.id)}">삭제</button>
+                          </div>
+                        </div>
+                        <div class="tip-card-body">${escapeHtml(n.text)}</div>
+                        ${photoIds.length > 0 ? `
+                          <div class="tip-photo-grid ${photoIds.length === 1 ? 'single' : ''}">
+                            ${photoIds.map((pid, idx) => `
+                              <button type="button" class="tip-photo-thumb" data-action="open-lightbox" data-photo-id="${escapeHtml(pid)}" data-caption="${escapeHtml(g.name)} · ${escapeHtml(n.tag)} (${idx + 1}/${photoIds.length})">
+                                <img data-photo-id="${escapeHtml(pid)}" alt="공부 노트 사진" />
+                                <span class="tip-photo-badge">📷 ${idx + 1}/${photoIds.length}</span>
+                              </button>
+                            `).join('')}
+                          </div>
+                        ` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `}
+
+            <div class="related-box">
+              <div style="font-size:12px; font-weight:800; color:var(--text-sub); margin-bottom:7px;">관련 내 레시피</div>
+              ${relatedRecipes.length === 0 ? `<p style="font-size:12px; color:var(--text-muted);">이 식재료가 들어간 내 레시피가 아직 없어요.</p>` : `
+                <div class="badge-row">
+                  ${relatedRecipes.map(r => `<button type="button" class="related-chip" data-action="open-recipe-detail" data-id="${escapeHtml(r.id)}">🍳 ${escapeHtml(r.name)}</button>`).join('')}
+                </div>
+              `}
+            </div>
+          `;
+        }
+
+        else if (m.type === 'guide-form') {
+          const g = m.id ? getAllGuides().find(x => x.id === m.id) : null;
+          inner = `
+            <div class="modal-header">
+              <h2 class="modal-title">${g ? '식재료 수정' : '식재료 추가'}</h2>
+              <button type="button" class="modal-close" data-action="close-modal">✕</button>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">이모지</label>
+                <input type="text" id="g-emoji" class="form-input" value="${escapeHtml(g ? g.emoji : '🥬')}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">식재료명 <span style="color:var(--red);">*</span></label>
+                <input type="text" id="g-name" class="form-input" placeholder="예: 브로콜리" value="${escapeHtml(g ? g.name : '')}" />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">분류</label>
+                <select id="g-cat" class="form-select">
+                  ${GUIDE_CATS.slice(1).map(c => `<option value="${c}" ${(g ? g.category : '채소') === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">권장 보관 / 기한(일)</label>
+                <div style="display:grid; grid-template-columns:1fr 0.8fr; gap:6px;">
+                  <select id="g-loc" class="form-select">${['냉장', '냉동', '실온'].map(l => `<option value="${l}" ${(g ? g.loc : '냉장') === l ? 'selected' : ''}>${l}</option>`).join('')}</select>
+                  <input type="number" id="g-days" class="form-input" value="${g ? g.days : 7}" min="1" />
+                </div>
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label">보관·손질법</label><textarea id="g-tip" class="form-textarea">${escapeHtml(g ? g.tip : '')}</textarea></div>
+            <div class="form-group"><label class="form-label">피해야 할 실수</label><input type="text" id="g-avoid" class="form-input" value="${escapeHtml(g ? g.avoid : '')}" /></div>
+            <div class="form-group"><label class="form-label">상한 신호</label><input type="text" id="g-spoil" class="form-input" value="${escapeHtml(g ? g.spoil : '')}" /></div>
+            <div class="modal-footer">
+              <button type="button" class="btn-secondary" data-action="close-modal">취소</button>
+              <button type="button" class="btn-primary" data-action="save-guide" data-id="${escapeHtml(m.id || '')}">저장하기</button>
+            </div>
+          `;
+        }
+
+        else if (m.type === 'confirm') {
+          inner = `
+            <div class="modal-header">
+              <h2 class="modal-title">${escapeHtml(m.title)}</h2>
+              <button type="button" class="modal-close" data-action="close-modal">✕</button>
+            </div>
+            <p style="font-size:14px; color:var(--text-sub); margin-bottom:16px;">${escapeHtml(m.message)}</p>
+            <div class="modal-footer">
+              <button type="button" class="btn-secondary" data-action="close-modal">취소</button>
+              <button type="button" class="btn-primary" style="background:var(--red);" data-action="exec-confirm">확인</button>
+            </div>
+          `;
+        }
+
+        else if (m.type === 'calendar-popup') {
+          const y = state.calYear, mo = state.calMonth;
+          const firstDow = new Date(y, mo, 1).getDay();
+          const lastDate = new Date(y, mo + 1, 0).getDate();
+          const todayYMD = formatYMD(getToday());
+          const dayMap = {};
+          let monthTotal = 0;
+
+          state.recipes.forEach(r => {
+            r.cookLogs.forEach(l => {
+              if (!l.date) return;
+              if (!dayMap[l.date]) dayMap[l.date] = [];
+              dayMap[l.date].push({ recipe: r, log: l });
+              const [ly, lm] = l.date.split('-').map(Number);
+              if (ly === y && lm === mo + 1) monthTotal++;
+            });
+          });
+
+          let cells = '';
+          for (let i = 0; i < firstDow; i++) cells += '<div class="cal-cell empty"></div>';
+          for (let d = 1; d <= lastDate; d++) {
+            const ymd = `${y}-${String(mo + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const logs = dayMap[ymd] || [];
+            const isStamped = logs.length > 0;
+            const isSel = state.calSelectedDay === ymd;
+            cells += `
+              <button type="button" class="cal-cell ${ymd === todayYMD ? 'today' : ''} ${isStamped ? 'stamped' : ''} ${isSel ? 'selected-day' : ''}" data-action="cal-select-day" data-date="${ymd}">
+                <span>${d}</span>
+                ${isStamped ? `<span style="font-size:9px; line-height:1;">✓${logs.length > 1 ? logs.length : ''}</span>` : ''}
+              </button>
+            `;
+          }
+
+          const selDate = state.calSelectedDay;
+          const selLogs = selDate && dayMap[selDate] ? dayMap[selDate] : [];
+
+          inner = `
+            <div class="modal-header">
+              <div>
+                <h2 class="modal-title">📅 월간 요리 스탬프</h2>
+                <p style="font-size:12px; color:var(--text-sub); margin-top:2px;">${y}년 ${mo + 1}월 · 총 <strong style="color:var(--primary);">${monthTotal}회</strong> 요리 완료</p>
+              </div>
+              <button type="button" class="modal-close" data-action="close-modal">✕</button>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <button type="button" class="btn-sm btn-soft" data-action="cal-prev">◀ 이전 달</button>
+              <strong style="font-size:14.5px;">${y}년 ${mo + 1}월</strong>
+              <button type="button" class="btn-sm btn-soft" data-action="cal-next">다음 달 ▶</button>
+            </div>
+
+            <div class="cal-grid">
+              ${['일', '월', '화', '수', '목', '금', '토'].map(d => `<div class="cal-dow">${d}</div>`).join('')}
+              ${cells}
+            </div>
+
+            <div class="cal-day-logs">
+              ${selDate ? `
+                <div style="font-size:12.5px; font-weight:800; color:var(--text-sub);">📌 ${escapeHtml(selDate)} 요리 기록 (${selLogs.length}건)</div>
+                ${selLogs.length === 0 ? `<p style="font-size:12.5px; color:var(--text-muted);">이 날은 기록된 요리가 없어요.</p>` : selLogs.map(({ recipe, log }) => {
+                  const icon = log.rating === 'great' ? '🤩 완벽함' : log.rating === 'bad' ? '😅 아쉬움' : '🙂 괜찮음';
+                  return `
+                    <button type="button" class="card" style="text-align:left; padding:11px 12px;" data-action="open-recipe-detail" data-id="${escapeHtml(recipe.id)}">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <strong style="font-size:14px;">🍳 ${escapeHtml(recipe.name)}</strong>
+                        <span class="badge b-neutral">${icon}</span>
+                      </div>
+                      ${log.memo ? `<p style="font-size:12.5px; color:var(--text-sub); margin-top:5px;">"${escapeHtml(log.memo)}"</p>` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              ` : `<p style="font-size:12px; color:var(--text-muted); text-align:center;">초록색 스탬프가 찍힌 날짜를 누르면 그날의 요리 기록을 볼 수 있어요.</p>`}
+            </div>
+          `;
+        }
+
+        root.innerHTML = `<div class="modal-backdrop" data-action="backdrop-close"><div class="modal-sheet">${inner}</div></div>`;
+        hydrateNoteThumbnails();
+      }
+
+      function renderLightbox() {
+        const root = document.getElementById('lightbox-root');
+        if (!root) return;
+        if (!state.lightbox) { root.innerHTML = ''; return; }
+        const lb = state.lightbox;
+        root.innerHTML = `
+          <div class="lightbox-backdrop" data-action="close-lightbox">
+            <div class="lightbox-bar" onclick="event.stopPropagation()">
+              <span style="font-size:13.5px; font-weight:700;">${escapeHtml(lb.caption || '공부 노트 사진')}</span>
+              <button type="button" class="modal-close" style="background:rgba(255,255,255,0.18); color:#fff;" data-action="close-lightbox">✕</button>
+            </div>
+            <img class="lightbox-img" data-photo-id="${escapeHtml(lb.photoId)}" alt="확대 사진" onclick="event.stopPropagation()" />
+          </div>
+        `;
+        hydrateNoteThumbnails();
+      }
+
+      // =====================================================================
+      // 11. 메인 렌더링 & .ics 캘린더 알림
+      // =====================================================================
+      function updateHeader() {
+        const titleEl = document.getElementById('header-title');
+        const subEl = document.getElementById('header-sub');
+        const ctaBtn = document.getElementById('header-cta-btn');
+        const ctaLabel = document.getElementById('header-cta-label');
+        const cartBtn = document.getElementById('header-cart-btn');
+        const cartCount = document.getElementById('header-cart-count');
+
+        if (cartCount) cartCount.textContent = String(state.shoppingList.length);
+        if (cartBtn) cartBtn.classList.toggle('has-items', state.shoppingList.length > 0);
+
+        const tabMeta = {
+          fridge: { title: '나의 냉장고', sub: '신선한 재료 관리 & 나만의 요리 공부', cta: '재료 추가', showCta: true },
+          recommend: { title: '추천 요리', sub: '지금 냉장고 재료 기준 자동 매칭', cta: '재료 추가', showCta: true },
+          recipes: { title: '내 레시피', sub: '계량·난이도·부족 재료 장보기 연동', cta: '추가', showCta: true },
+          guide: { title: '식재료 도감', sub: '보관법 백과 & 나만의 공부 노트', cta: '식재료 추가', showCta: true },
+          alerts: { title: '알림 · 설정', sub: '유통기한 알림 및 데이터 안전 백업', cta: '', showCta: false }
+        };
+        const meta = tabMeta[state.activeTab] || tabMeta.fridge;
+        if (titleEl) titleEl.textContent = meta.title;
+        if (subEl) subEl.textContent = meta.sub;
+        if (ctaBtn) ctaBtn.classList.toggle('hidden', !meta.showCta);
+        if (ctaLabel) ctaLabel.textContent = meta.cta;
+      }
+
+      function render() {
+        try {
+          updateHeader();
+          const urgentCnt = state.ingredients.filter(i => daysLeft(i.expiry) <= 3).length;
+          document.getElementById('nav-alert-dot')?.classList.toggle('hidden', urgentCnt === 0);
+
+          document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+          });
+
+          ['fridge', 'recommend', 'recipes', 'guide', 'alerts'].forEach(t => {
+            document.getElementById(`panel-${t}`)?.classList.toggle('hidden', state.activeTab !== t);
+          });
+
+          if (state.activeTab === 'fridge') {
+            renderFridgeTab();
+          } else if (state.activeTab === 'recommend') {
+            const el = document.getElementById('recommend-content');
+            if (el) el.innerHTML = renderRecommendTab();
+          } else if (state.activeTab === 'recipes') {
+            renderRecipesTab();
+          } else if (state.activeTab === 'guide') {
+            renderGuideTab();
+          } else if (state.activeTab === 'alerts') {
+            const el = document.getElementById('alerts-content');
+            if (el) el.innerHTML = renderAlertsTab();
+          }
+          renderModal();
+          renderLightbox();
+        } catch (err) {
+          console.error(err);
+          showToast('화면 렌더링 중 오류가 발생했습니다.', true);
+        }
+      }
+
+      function downloadIcs() {
+        const targets = state.ingredients.filter(i => daysLeft(i.expiry) >= -1);
+        if (!targets.length) { showToast('등록할 유통기한 알림이 없습니다.', true); return; }
+        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MyFridgeApp//KO'];
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        targets.forEach(item => {
+          const p = item.expiry.split('-').map(Number);
+          const alertDate = new Date(p[0], p[1] - 1, p[2]);
+          alertDate.setDate(alertDate.getDate() - 7);
+          const ymd = formatYMD(alertDate).replace(/-/g, '');
+          lines.push('BEGIN:VEVENT', `UID:${item.id}@myfridge`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${ymd}`, `SUMMARY:[나의 냉장고] ${item.name} 유통기한 7일 전 (${item.expiry})`, 'END:VEVENT');
+        });
+        lines.push('END:VCALENDAR');
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `나의냉장고_알림_${formatYMD(getToday())}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('캘린더 알림(.ics) 파일을 저장했어요!');
+      }
+
+      function addManualCartItem() {
+        const input = document.getElementById('cart-manual-input');
+        if (!input) return;
+        const val = input.value.trim();
+        if (!val) { showToast('장볼 품목을 입력해 주세요.', true); input.focus(); return; }
+        addItemsToCart([{ name: val, measure: '' }], '직접 입력');
+        input.value = '';
+        render();
+        showToast(`🛒 '${val}'을(를) 장보기 목록에 담았어요.`);
+      }
+
+      // =====================================================================
+      // 12. 전역 이벤트 위임 & 검색 입력 바인딩
+      // =====================================================================
+      document.addEventListener('click', function (e) {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.dataset.action;
+
+        try {
+          if (action === 'backdrop-close') {
+            if (e.target === target) {
+              cleanupUnsavedDraftPhotos();
+              state.modal = null;
+              renderModal();
+            }
+            return;
+          }
+          if (action === 'close-modal') {
+            cleanupUnsavedDraftPhotos();
+            state.modal = null;
+            renderModal();
+            return;
+          }
+          if (action === 'switch-tab') { state.activeTab = target.dataset.tab; render(); return; }
+
+          if (action === 'open-cart') { state.modal = { type: 'cart' }; renderModal(); return; }
+          if (action === 'cart-manual-add') { addManualCartItem(); return; }
+          if (action === 'cart-delete-one') {
+            state.shoppingList = state.shoppingList.filter(i => i.id !== target.dataset.id);
+            persist(); render(); return;
+          }
+          if (action === 'cart-delete-checked') {
+            state.shoppingList = state.shoppingList.filter(i => !i.checked);
+            persist(); render(); showToast('선택한 항목을 장보기 목록에서 삭제했어요.'); return;
+          }
+          if (action === 'cart-to-fridge') {
+            const checked = state.shoppingList.filter(i => i.checked);
+            if (!checked.length) return;
+            checked.forEach(item => {
+              const g = findGuideByName(item.name);
+              state.ingredients.push({
+                id: uid('ing'),
+                name: item.name,
+                location: g ? g.loc : '냉장',
+                qty: item.measure || '',
+                expiry: addDays(g ? g.days : 7),
+                memo: ''
+              });
+            });
+            state.shoppingList = state.shoppingList.filter(i => !i.checked);
+            persist();
+            state.modal = null;
+            render();
+            showToast(`🛒 ${checked.length}개 재료를 냉장고에 등록했어요!`);
+            return;
+          }
+          if (action === 'add-missing-cart') {
+            const rec = state.recipes.find(r => r.id === target.dataset.id);
+            if (!rec) return;
+            const ev = evaluateRecipe(rec);
+            if (!ev.missing.length) { showToast('부족한 재료가 없어요!'); return; }
+            const toAdd = ev.missing.map(m => ({ name: m.name, measure: formatMeasure(m) }));
+            const added = addItemsToCart(toAdd, rec.name);
+            render();
+            if (added.length > 0) {
+              showToast(`🛒 ${added.join(', ')}이(가) 장보기 목록에 추가되었습니다.`);
+            } else {
+              showToast('이미 장보기 목록에 모두 담겨 있어요.');
+            }
+            return;
+          }
+
+          if (action === 'clear-search') {
+            const tgt = target.dataset.target;
+            if (tgt === 'fridge') {
+              state.fridgeSearch = '';
+              const el = document.getElementById('fridge-search');
+              if (el) { el.value = ''; el.focus(); }
+              document.getElementById('fridge-search-clear')?.classList.add('hidden');
+              renderFridgeList();
+            } else if (tgt === 'recipe') {
+              state.recipeSearch = '';
+              const el = document.getElementById('recipe-search');
+              if (el) { el.value = ''; el.focus(); }
+              document.getElementById('recipe-search-clear')?.classList.add('hidden');
+              renderRecipeList();
+            } else if (tgt === 'guide') {
+              state.guideSearch = '';
+              const el = document.getElementById('guide-search');
+              if (el) { el.value = ''; el.focus(); }
+              document.getElementById('guide-search-clear')?.classList.add('hidden');
+              renderGuideList();
+            }
+            return;
+          }
+
+          if (action === 'header-cta') {
+            if (state.activeTab === 'fridge' || state.activeTab === 'recommend') state.modal = { type: 'ing-form' };
+            else if (state.activeTab === 'guide') state.modal = { type: 'guide-form' };
+            else state.modal = { type: 'recipe-form', difficulty: 2, rows: [{ name: '', amount: '', unit: 'g' }] };
+            renderModal(); return;
+          }
+
+          if (action === 'fridge-filter') { state.fridgeFilter = target.dataset.value; render(); return; }
+          if (action === 'recommend-status') { state.recommendStatus = target.dataset.value; render(); return; }
+          if (action === 'recipe-cat') { state.recipeCategory = target.dataset.value; render(); return; }
+          if (action === 'guide-cat') { state.guideCategory = target.dataset.value; render(); return; }
+          if (action === 'toggle-guide-owned') { state.guideOnlyOwned = !state.guideOnlyOwned; render(); return; }
+          if (action === 'toggle-guide-noted') { state.guideOnlyNoted = !state.guideOnlyNoted; render(); return; }
+          if (action === 'toggle-study-mode') { state.settings.studyModeEnabled = !state.settings.studyModeEnabled; persist(); render(); return; }
+
+          if (action === 'open-cal-popup') {
+            state.calYear = getToday().getFullYear();
+            state.calMonth = getToday().getMonth();
+            state.calSelectedDay = '';
+            state.modal = { type: 'calendar-popup' };
+            renderModal(); return;
+          }
+          if (action === 'cal-select-day') { state.calSelectedDay = target.dataset.date; renderModal(); return; }
+          if (action === 'cal-prev') { state.calMonth--; if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; } state.calSelectedDay = ''; renderModal(); return; }
+          if (action === 'cal-next') { state.calMonth++; if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; } state.calSelectedDay = ''; renderModal(); return; }
+
+          if (action === 'open-ing-modal') { state.modal = { type: 'ing-form', id: target.dataset.id || '' }; renderModal(); return; }
+          if (action === 'quick-day') {
+            const expEl = document.getElementById('ing-exp');
+            if (expEl) expEl.value = addDays(Number(target.dataset.days));
+            return;
+          }
+          if (action === 'apply-live-guide') {
+            const locEl = document.getElementById('ing-loc');
+            const expEl = document.getElementById('ing-exp');
+            if (locEl) locEl.value = target.dataset.loc;
+            if (expEl) expEl.value = addDays(Number(target.dataset.days));
+            showToast('추천 보관위치와 기한을 적용했어요.'); return;
+          }
+          if (action === 'save-ing') {
+            const name = (document.getElementById('ing-name')?.value || '').trim();
+            const loc = document.getElementById('ing-loc')?.value || '냉장';
+            const qty = (document.getElementById('ing-qty')?.value || '').trim();
+            const exp = document.getElementById('ing-exp')?.value || '';
+            const memo = (document.getElementById('ing-memo')?.value || '').trim();
+            if (!name) { showToast('재료명을 입력해 주세요.', true); document.getElementById('ing-name')?.focus(); return; }
+            if (!exp) { showToast('유통기한을 선택해 주세요.', true); return; }
+            const id = target.dataset.id;
+            if (id) {
+              const idx = state.ingredients.findIndex(x => x.id === id);
+              if (idx >= 0) state.ingredients[idx] = { ...state.ingredients[idx], name, location: loc, qty, expiry: exp, memo };
+            } else {
+              state.ingredients.push({ id: uid('ing'), name, location: loc, qty, expiry: exp, memo });
+            }
+            persist(); state.modal = null; render(); showToast('재료를 저장했어요.'); return;
+          }
+          if (action === 'delete-ing') {
+            const idx = state.ingredients.findIndex(x => x.id === target.dataset.id);
+            if (idx < 0) return;
+            const item = state.ingredients[idx];
+            state.ingredients.splice(idx, 1);
+            if (state.modal && state.modal.type === 'ing-form') state.modal = null;
+            persist(); render();
+            showToast(`${item.name} 소진완료!`, {
+              duration: 5000,
+              undoText: '되돌리기',
+              onUndo: () => {
+                state.ingredients.splice(Math.min(idx, state.ingredients.length), 0, item);
+                persist(); render();
+                showToast(`${item.name}을(를) 냉장고로 되돌렸어요.`);
+              },
+              actionText: '🛒 장보기에 담기',
+              onAction: () => {
+                addItemsToCart([{ name: item.name, measure: item.qty || '' }], '소진 재구매');
+                render();
+                showToast(`🛒 ${item.name}이(가) 장보기 목록에 추가되었습니다.`);
+              }
+            });
+            return;
+          }
+
+          if (action === 'open-recipe-modal') {
+            const id = target.dataset.id || '';
+            const rec = id ? state.recipes.find(x => x.id === id) : null;
+            state.modal = {
+              type: 'recipe-form', id,
+              difficulty: rec ? rec.difficulty : 2,
+              rows: rec && rec.ingredients.length ? rec.ingredients.map(i => ({ ...i })) : [{ name: '', amount: '', unit: 'g' }]
+            };
+            renderModal(); return;
+          }
+          if (action === 'pick-diff') { snapshotRecipeDraft(); state.modal.difficulty = Number(target.dataset.level); renderModal(); return; }
+          if (action === 'add-ing-row') { snapshotRecipeDraft(); state.modal.rows.push({ name: '', amount: '', unit: 'g' }); renderModal(); return; }
+          if (action === 'del-ing-row') {
+            snapshotRecipeDraft();
+            const idx = Number(target.dataset.idx);
+            if (state.modal.rows.length > 1) state.modal.rows.splice(idx, 1);
+            else state.modal.rows[0] = { name: '', amount: '', unit: 'g' };
+            renderModal(); return;
+          }
+          if (action === 'quick-add-rec-ing') {
+            snapshotRecipeDraft();
+            const nm = target.dataset.name;
+            const emptyIdx = state.modal.rows.findIndex(r => !r.name.trim());
+            if (emptyIdx >= 0) state.modal.rows[emptyIdx].name = nm;
+            else state.modal.rows.push({ name: nm, amount: '', unit: 'g' });
+            renderModal(); return;
+          }
+          if (action === 'save-recipe') {
+            const name = (document.getElementById('rec-name')?.value || '').trim();
+            const category = document.getElementById('rec-cat')?.value || '한식';
+            const steps = (document.getElementById('rec-steps')?.value || '').trim();
+            const memo = (document.getElementById('rec-memo')?.value || '').trim();
+            const rows = readRecipeRowsFromDom().filter(r => r.name);
+            if (!name) { showToast('요리명을 입력해 주세요.', true); document.getElementById('rec-name')?.focus(); return; }
+            if (!rows.length) { showToast('재료를 1개 이상 입력해 주세요.', true); document.querySelector('.rec-ing-name')?.focus(); return; }
+            const id = target.dataset.id;
+            const diff = state.modal.difficulty || 2;
+            if (id) {
+              const idx = state.recipes.findIndex(x => x.id === id);
+              if (idx >= 0) state.recipes[idx] = { ...state.recipes[idx], name, category, difficulty: diff, ingredients: rows, steps, memo };
+            } else {
+              state.recipes.unshift({ id: uid('rec'), name, category, difficulty: diff, ingredients: rows, steps, memo, cookLogs: [] });
+            }
+            persist(); state.modal = null; render(); showToast('레시피를 저장했어요.'); return;
+          }
+          if (action === 'open-recipe-detail') { state.modal = { type: 'recipe-detail', id: target.dataset.id }; renderModal(); return; }
+          if (action === 'ask-delete-recipe') {
+            state.modal = { type: 'confirm', title: '레시피 삭제', message: '이 레시피를 삭제할까요?', onConfirm: 'delete-recipe', targetId: target.dataset.id };
+            renderModal(); return;
+          }
+
+          if (action === 'open-cook-done') { state.modal = { type: 'cook-done', id: target.dataset.id, rating: 'ok' }; renderModal(); return; }
+          if (action === 'pick-rating') { state.modal.rating = target.dataset.value; renderModal(); return; }
+          if (action === 'confirm-cook-done') {
+            const rec = state.recipes.find(x => x.id === target.dataset.id);
+            if (!rec) return;
+            const checkedIds = Array.from(document.querySelectorAll('.cook-used-chk:checked')).map(el => el.value);
+            if (checkedIds.length) state.ingredients = state.ingredients.filter(i => !checkedIds.includes(i.id));
+            if (state.settings.studyModeEnabled) {
+              const memo = (document.getElementById('cook-memo')?.value || '').trim();
+              rec.cookLogs.push({ id: uid('log'), date: formatYMD(getToday()), rating: state.modal.rating || 'ok', memo });
+            }
+            persist(); state.modal = null; render(); showToast('요리 완료를 기록했어요! 🍳'); return;
+          }
+
+          if (action === 'open-guide-detail') { state.modal = { type: 'guide-detail', id: target.dataset.id, subTab: 'storage', tagFilter: '전체', showTipForm: false, draftPhotoIds: [], draftTipText: '' }; renderModal(); return; }
+          if (action === 'guide-subtab') { state.modal.subTab = target.dataset.tab; renderModal(); return; }
+          if (action === 'toggle-tip-form') {
+            cleanupUnsavedDraftPhotos();
+            state.modal.showTipForm = !state.modal.showTipForm;
+            state.modal.editTipId = '';
+            state.modal.draftPhotoIds = [];
+            state.modal.draftTipText = '';
+            renderModal(); return;
+          }
+          if (action === 'tip-tag-filter') { state.modal.tagFilter = target.dataset.value; renderModal(); return; }
+          if (action === 'edit-tip') {
+            cleanupUnsavedDraftPhotos();
+            const gNotes = getNotes(state.modal.id);
+            const found = gNotes.find(n => n.id === target.dataset.tipId);
+            state.modal.showTipForm = true;
+            state.modal.editTipId = target.dataset.tipId;
+            state.modal.draftPhotoIds = found && Array.isArray(found.photoIds) ? [...found.photoIds] : [];
+            state.modal.draftTipText = found ? found.text : '';
+            renderModal(); return;
+          }
+          if (action === 'pick-tip-photo') {
+            const txtEl = document.getElementById('tip-text');
+            if (txtEl) state.modal.draftTipText = txtEl.value;
+            document.getElementById('tip-photo-input')?.click();
+            return;
+          }
+          if (action === 'remove-draft-photo') {
+            const pid = target.dataset.photoId;
+            const txtEl = document.getElementById('tip-text');
+            if (txtEl) state.modal.draftTipText = txtEl.value;
+            state.modal.draftPhotoIds = (state.modal.draftPhotoIds || []).filter(id => id !== pid);
+            const isUsedElsewhere = Object.values(state.studyNotes).some(arr =>
+              Array.isArray(arr) && arr.some(n => Array.isArray(n.photoIds) && n.photoIds.includes(pid))
+            );
+            if (!isUsedElsewhere) {
+              deletePhotoRecord(pid);
+              refreshStorageStats();
+            }
+            renderModal(); return;
+          }
+          if (action === 'open-lightbox') {
+            state.lightbox = { photoId: target.dataset.photoId, caption: target.dataset.caption || '' };
+            renderLightbox(); return;
+          }
+          if (action === 'close-lightbox') {
+            state.lightbox = null;
+            renderLightbox(); return;
+          }
+          if (action === 'save-tip') {
+            const gid = target.dataset.guideId;
+            const tid = target.dataset.tipId;
+            const tag = document.getElementById('tip-tag')?.value || '자유 메모';
+            const text = (document.getElementById('tip-text')?.value || '').trim();
+            const photoIds = Array.isArray(state.modal.draftPhotoIds) ? state.modal.draftPhotoIds.slice(0, MAX_TIP_PHOTOS) : [];
+            if (!text && !photoIds.length) { showToast('공부 내용이나 사진을 추가해 주세요.', true); return; }
+            if (!Array.isArray(state.studyNotes[gid])) state.studyNotes[gid] = [];
+            if (tid) {
+              const idx = state.studyNotes[gid].findIndex(n => n.id === tid);
+              if (idx >= 0) {
+                const prevIds = state.studyNotes[gid][idx].photoIds || [];
+                prevIds.filter(pid => !photoIds.includes(pid)).forEach(pid => deletePhotoRecord(pid));
+                state.studyNotes[gid][idx] = { ...state.studyNotes[gid][idx], tag, text, photoIds };
+              }
+            } else {
+              state.studyNotes[gid].unshift({ id: uid('tip'), tag, text, photoIds, date: formatYMD(getToday()) });
+            }
+            persist();
+            state.modal.showTipForm = false;
+            state.modal.editTipId = '';
+            state.modal.draftPhotoIds = [];
+            state.modal.draftTipText = '';
+            render();
+            refreshStorageStats();
+            showToast('공부 노트를 저장했어요.'); return;
+          }
+          if (action === 'delete-tip') {
+            const gid = target.dataset.guideId, tid = target.dataset.tipId;
+            if (Array.isArray(state.studyNotes[gid])) {
+              const targetNote = state.studyNotes[gid].find(n => n.id === tid);
+              if (targetNote && Array.isArray(targetNote.photoIds)) {
+                targetNote.photoIds.forEach(pid => deletePhotoRecord(pid));
+              }
+              state.studyNotes[gid] = state.studyNotes[gid].filter(n => n.id !== tid);
+            }
+            persist(); render(); refreshStorageStats(); showToast('팁 카드를 삭제했어요.'); return;
+          }
+          if (action === 'add-fridge-from-guide') {
+            const g = getAllGuides().find(x => x.id === target.dataset.id);
+            if (g) {
+              state.modal = { type: 'ing-form', prefillName: g.name, prefillLoc: g.loc, prefillExp: addDays(g.days) };
+              renderModal();
+            }
+            return;
+          }
+          if (action === 'open-guide-form') { state.modal = { type: 'guide-form', id: target.dataset.id || '' }; renderModal(); return; }
+          if (action === 'save-guide') {
+            const name = (document.getElementById('g-name')?.value || '').trim();
+            if (!name) { showToast('식재료명을 입력해 주세요.', true); return; }
+            const gObj = {
+              id: target.dataset.id || uid('cg'),
+              emoji: (document.getElementById('g-emoji')?.value || '🥬').trim(),
+              name,
+              keywords: [name],
+              category: document.getElementById('g-cat')?.value || '채소',
+              loc: document.getElementById('g-loc')?.value || '냉장',
+              days: Math.max(1, Number(document.getElementById('g-days')?.value) || 7),
+              tip: (document.getElementById('g-tip')?.value || '').trim() || '서늘하고 깨끗하게 보관하세요.',
+              avoid: (document.getElementById('g-avoid')?.value || '').trim(),
+              spoil: (document.getElementById('g-spoil')?.value || '').trim()
+            };
+            const idx = state.customGuides.findIndex(x => x.id === gObj.id);
+            if (idx >= 0) state.customGuides[idx] = gObj; else state.customGuides.unshift(gObj);
+            persist(); state.modal = null; render(); showToast('식재료를 저장했어요.'); return;
+          }
+          if (action === 'ask-delete-guide') {
+            state.modal = { type: 'confirm', title: '식재료 삭제', message: '직접 추가·수정한 식재료 정보를 삭제할까요?', onConfirm: 'delete-guide', targetId: target.dataset.id };
+            renderModal(); return;
+          }
+
+          if (action === 'download-ics') { downloadIcs(); return; }
+          if (action === 'copy-json-backup') {
+            const payload = JSON.stringify({
+              version: 1,
+              type: 'text-only',
+              exportedAt: new Date().toISOString(),
+              ingredients: state.ingredients,
+              recipes: state.recipes,
+              shoppingList: state.shoppingList,
+              customGuides: state.customGuides,
+              studyNotes: state.studyNotes,
+              settings: state.settings
+            });
+            let copied = false;
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = payload;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              copied = document.execCommand('copy');
+              document.body.removeChild(ta);
+            } catch (e) { copied = false; }
+            if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(payload).then(() => {
+                showToast('텍스트 백업 JSON을 클립보드에 복사했어요.');
+              }).catch(() => {
+                showToast('클립보드 복사에 실패했습니다. 브라우저 권한을 확인해 주세요.', true);
+              });
+              return;
+            }
+            if (copied) {
+              state.settings.lastBackupAt = new Date().toISOString();
+              state.settings.editCountSinceBackup = 0;
+              persist(false); render();
+              showToast('텍스트 백업 JSON을 클립보드에 복사했어요.');
+            } else {
+              showToast('클립보드 복사에 실패했습니다.', true);
+            }
+            return;
+          }
+          if (action === 'export-json') {
+            const payload = JSON.stringify({
+              version: 1,
+              type: 'text-only',
+              exportedAt: new Date().toISOString(),
+              ingredients: state.ingredients,
+              recipes: state.recipes,
+              shoppingList: state.shoppingList,
+              customGuides: state.customGuides,
+              studyNotes: state.studyNotes,
+              settings: state.settings
+            }, null, 2);
+            const fileName = `나의냉장고_텍스트백업_${formatYMD(getToday())}.json`;
+            try {
+              const blob = new Blob([payload], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = fileName;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(() => URL.revokeObjectURL(url), 1500);
+              state.settings.lastBackupAt = new Date().toISOString();
+              state.settings.editCountSinceBackup = 0;
+              persist(false); render();
+              showToast('가벼운 텍스트 백업 다운로드를 시작했어요. 안 되면 JSON 복사를 이용해 주세요.');
+            } catch (err) {
+              console.error(err);
+              showToast('다운로드가 차단되었어요. "텍스트 백업 JSON 복사"를 눌러 주세요.', true);
+            }
+            return;
+          }
+          if (action === 'backup-full-share') {
+            (async () => {
+              try {
+                const records = await getAllPhotoRecords();
+                const photosObj = {};
+                for (const rec of records) {
+                  if (rec && rec.blob) {
+                    photosObj[rec.id] = {
+                      mime: rec.mime || 'image/jpeg',
+                      createdAt: rec.createdAt || Date.now(),
+                      dataUrl: await blobToDataUrl(rec.blob)
+                    };
+                  }
+                }
+                const payload = JSON.stringify({
+                  version: 2,
+                  type: 'full-backup',
+                  exportedAt: new Date().toISOString(),
+                  ingredients: state.ingredients,
+                  recipes: state.recipes,
+                  shoppingList: state.shoppingList,
+                  customGuides: state.customGuides,
+                  studyNotes: state.studyNotes,
+                  photos: photosObj,
+                  settings: state.settings
+                });
+                const fileName = `나의냉장고_전체백업_${formatYMD(getToday()).replace(/-/g, '')}.json`;
+                const file = new File([payload], fileName, { type: 'application/json' });
+                let shared = false;
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                  await navigator.share({
+                    title: '나의 냉장고 전체 백업',
+                    text: '나의 냉장고 텍스트 및 공부 노트 사진 백업 파일입니다.',
+                    files: [file]
+                  });
+                  shared = true;
+                }
+                if (!shared) {
+                  const url = URL.createObjectURL(file);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = fileName;
+                  document.body.appendChild(a);
+                  a.click();
+                  document.body.removeChild(a);
+                  setTimeout(() => URL.revokeObjectURL(url), 1500);
+                }
+                state.settings.lastBackupAt = new Date().toISOString();
+                state.settings.editCountSinceBackup = 0;
+                persist(false);
+                render();
+                refreshStorageStats();
+                showToast(shared ? '백업 파일을 공유했어요!' : '전체 백업 다운로드를 시작했어요.');
+              } catch (err) {
+                if (err && err.name === 'AbortError') {
+                  showToast('공유가 취소되었습니다.');
+                } else {
+                  console.error(err);
+                  showToast('전체 백업 중 오류가 발생했습니다. 텍스트 JSON 복사를 이용해 주세요.', true);
+                }
+              }
+            })();
+            return;
+          }
+          if (action === 'refresh-pwa-cache') {
+            (async () => {
+              try {
+                if ('caches' in window) {
+                  const keys = await caches.keys();
+                  await Promise.all(keys.map(k => caches.delete(k)));
+                }
+                if ('serviceWorker' in navigator) {
+                  const regs = await navigator.serviceWorker.getRegistrations();
+                  await Promise.all(regs.map(r => r.update()));
+                }
+                showToast('최신 캐시를 정리했습니다. 화면을 새로고침합니다.');
+                setTimeout(() => window.location.reload(), 600);
+              } catch (e) {
+                window.location.reload();
+              }
+            })();
+            return;
+          }
+          if (action === 'import-json') { document.getElementById('json-import-input')?.click(); return; }
+          if (action === 'ask-reset-sample') {
+            state.modal = { type: 'confirm', title: '샘플 데이터 초기화', message: '초기 샘플 데이터로 되돌릴까요?', onConfirm: 'reset-sample' };
+            renderModal(); return;
+          }
+          if (action === 'ask-clear-all') {
+            state.modal = { type: 'confirm', title: '전체 비우기', message: '모든 냉장고 재료, 레시피, 장보기 목록과 사진을 삭제할까요?', onConfirm: 'clear-all' };
+            renderModal(); return;
+          }
+          if (action === 'exec-confirm') {
+            const m = state.modal;
+            if (m.onConfirm === 'delete-recipe') { state.recipes = state.recipes.filter(x => x.id !== m.targetId); showToast('레시피를 삭제했어요.'); }
+            else if (m.onConfirm === 'delete-guide') {
+              const isDefaultGuide = DEFAULT_GUIDES.some(d => d.id === m.targetId);
+              state.customGuides = state.customGuides.filter(x => x.id !== m.targetId);
+              if (!isDefaultGuide && Array.isArray(state.studyNotes[m.targetId])) {
+                state.studyNotes[m.targetId].forEach(note => {
+                  if (note && Array.isArray(note.photoIds)) {
+                    note.photoIds.forEach(pid => deletePhotoRecord(pid));
+                  }
+                });
+                delete state.studyNotes[m.targetId];
+              }
+              showToast('커스텀 식재료를 삭제했어요.');
+            }
+            else if (m.onConfirm === 'reset-sample') {
+              const s = createSampleData();
+              state.ingredients = s.ingredients; state.recipes = s.recipes; state.shoppingList = s.shoppingList; state.customGuides = s.customGuides; state.studyNotes = s.studyNotes; state.settings = s.settings;
+              clearAllPhotoRecords();
+              showToast('샘플 데이터로 초기화했어요.');
+            }
+            else if (m.onConfirm === 'clear-all') {
+              state.ingredients = []; state.recipes = []; state.shoppingList = []; state.customGuides = []; state.studyNotes = {};
+              clearAllPhotoRecords();
+              showToast('모든 데이터를 비웠어요.');
+            }
+            persist(false); state.modal = null; render(); refreshStorageStats(); return;
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('동작 처리 중 오류가 발생했습니다.', true);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target && e.target.id === 'cart-manual-input') {
+          e.preventDefault();
+          addManualCartItem();
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        const el = e.target;
+        if (el.dataset.input === 'ing-live-match') {
+          const wrap = document.getElementById('live-guide-wrap');
+          if (wrap) wrap.innerHTML = renderLiveGuideBox(findGuideByName(el.value));
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        const el = e.target;
+        if (el.dataset.action === 'cart-toggle') {
+          const item = state.shoppingList.find(i => i.id === el.dataset.id);
+          if (item) {
+            item.checked = el.checked;
+            persist();
+            renderModal();
+          }
+          return;
+        }
+        if (el.id === 'tip-photo-input' && el.files && el.files.length > 0 && state.modal && state.modal.type === 'guide-detail') {
+          (async () => {
+            try {
+              const txtEl = document.getElementById('tip-text');
+              if (txtEl) state.modal.draftTipText = txtEl.value;
+              const curIds = Array.isArray(state.modal.draftPhotoIds) ? [...state.modal.draftPhotoIds] : [];
+              const remaining = MAX_TIP_PHOTOS - curIds.length;
+              if (remaining <= 0) {
+                showToast(`사진은 최대 ${MAX_TIP_PHOTOS}장까지 첨부할 수 있어요.`, true);
+                return;
+              }
+              const files = Array.from(el.files).slice(0, remaining);
+              for (const file of files) {
+                const compressed = await compressImageFile(file);
+                await savePhotoRecord(compressed);
+                curIds.push(compressed.id);
+              }
+              state.modal.draftPhotoIds = curIds;
+              renderModal();
+              refreshStorageStats();
+              showToast(`사진 ${files.length}장을 압축 저장했어요.`);
+            } catch (err) {
+              console.error(err);
+              showToast('사진 압축·저장에 실패했습니다.', true);
+            } finally {
+              el.value = '';
+            }
+          })();
+          return;
+        }
+        if (el.id === 'json-import-input' && el.files && el.files[0]) {
+          const reader = new FileReader();
+          reader.onload = async function (ev) {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (Array.isArray(parsed.ingredients)) state.ingredients = parsed.ingredients;
+              if (Array.isArray(parsed.recipes)) state.recipes = parsed.recipes;
+              if (Array.isArray(parsed.shoppingList)) state.shoppingList = parsed.shoppingList;
+              if (Array.isArray(parsed.customGuides)) state.customGuides = parsed.customGuides;
+              if (parsed.studyNotes) state.studyNotes = parsed.studyNotes;
+              if (parsed.photos && typeof parsed.photos === 'object') {
+                await clearAllPhotoRecords();
+                for (const [pid, pObj] of Object.entries(parsed.photos)) {
+                  if (pObj && pObj.dataUrl) {
+                    const blob = dataUrlToBlob(pObj.dataUrl, pObj.mime || 'image/jpeg');
+                    await savePhotoRecord({
+                      id: pid,
+                      blob,
+                      mime: pObj.mime || 'image/jpeg',
+                      size: blob.size,
+                      createdAt: pObj.createdAt || Date.now()
+                    });
+                  }
+                }
+              } else if (state.studyNotes && typeof state.studyNotes === 'object') {
+                const existing = await getAllPhotoRecords();
+                const validIds = new Set(existing.map(r => r.id));
+                Object.values(state.studyNotes).forEach(arr => {
+                  if (!Array.isArray(arr)) return;
+                  arr.forEach(note => {
+                    if (Array.isArray(note.photoIds)) {
+                      note.photoIds = note.photoIds.filter(pid => validIds.has(pid));
+                    }
+                  });
+                });
+              }
+              state.settings.lastBackupAt = new Date().toISOString();
+              state.settings.editCountSinceBackup = 0;
+              persist(false); render(); refreshStorageStats(); showToast('백업 데이터를 복원했어요!');
+            } catch (err) { showToast('올바른 JSON 파일이 아닙니다.', true); }
+          };
+          reader.readAsText(el.files[0]);
+          el.value = '';
+        }
+      });
+
+      function bindSearchInput(inputId, clearId, onUpdate) {
+        const el = document.getElementById(inputId);
+        const clr = document.getElementById(clearId);
+        if (!el) return;
+        const handle = () => {
+          if (clr) clr.classList.toggle('hidden', !el.value);
+          onUpdate(el.value);
+        };
+        el.addEventListener('input', handle);
+        el.addEventListener('compositionend', handle);
+      }
+
+      function registerServiceWorker() {
+        if (!('serviceWorker' in navigator)) return;
+        if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') return;
+        navigator.serviceWorker.register('./sw.js').catch(() => {
+          /* 호스팅 환경에 sw.js가 없을 경우 조용히 무시 */
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        try {
+          loadState();
+          requestPersistentStorage();
+          refreshStorageStats();
+          registerServiceWorker();
+          bindSearchInput('fridge-search', 'fridge-search-clear', (v) => { state.fridgeSearch = v; renderFridgeList(); });
+          bindSearchInput('recipe-search', 'recipe-search-clear', (v) => { state.recipeSearch = v; renderRecipeList(); });
+          bindSearchInput('guide-search', 'guide-search-clear', (v) => { state.guideSearch = v; renderGuideList(); });
+          render();
+        } catch (err) {
+          console.error(err);
+          const box = document.getElementById('fatal-error-box');
+          if (box) {
+            box.textContent = '앱 초기화 중 오류가 발생했습니다: ' + err.message;
+            box.classList.remove('hidden');
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+```
