@@ -1,16 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#059669" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="나의 냉장고" />
-  <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%EB%82%98%EC%9D%98%20%EB%83%89%EC%9E%A5%EA%B3%A0%22%2C%22short_name%22%3A%22%EB%82%98%EC%9D%98%20%EB%83%89%EC%9E%A5%EA%B3%A0%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f4f6f5%22%2C%22theme_color%22%3A%22%23059669%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2742%27%2520fill%3D%27%2523059669%27%2F%253E%253Crect%2520x%3D%2746%27%2520y%3D%2734%27%2520width%3D%27100%27%2520height%3D%27124%27%2520rx%3D%2716%27%2520fill%3D%27%2523ffffff%27%2F%253E%253Cline%2520x1%3D%2746%27%2520y1%3D%2792%27%2520x2%3D%27146%27%2520y2%3D%2792%27%2520stroke%3D%27%2523059669%27%2520stroke-width%3D%278%27%2F%253E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23059669'/%3E%3Crect x='46' y='34' width='100' height='124' rx='16' fill='%23ffffff'/%3E%3Cline x1='46' y1='92' x2='146' y2='92' stroke='%23059669' stroke-width='8'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23059669'/%3E%3Crect x='46' y='34' width='100' height='124' rx='16' fill='%23ffffff'/%3E%3Cline x1='46' y1='92' x2='146' y2='92' stroke='%23059669' stroke-width='8'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   
   <title>나의 냉장고</title>
   <style>
@@ -3393,7 +3394,6 @@
           return;
         }
 
-        // 스위치 상태를 즉시 켜짐으로 반영
         timer.wakeOn = true;
         if (sw) sw.classList.add('on');
         if (box) box.setAttribute('aria-checked', 'true');
@@ -3564,7 +3564,6 @@
         timerToast(`⏱ ${label} 타이머를 시작했어요!`);
       }
 
-      /* 레시피 조리 순서에서 시간 자동 인식 (시안 2) */
       function parseStepTime(text) {
         const m = text.match(/(\d+\s*시간(?:\s*\d+\s*분)?(?:\s*\d+\s*초)?|\d+\s*분(?:\s*\d+\s*초)?|\d+\s*초)/);
         if (!m) return null;
@@ -3636,7 +3635,6 @@
       }
 
       function initCookingTimer() {
-        // 1. 헤더 우측에 스톱워치 버튼 추가
         const headerRight = document.querySelector('.header-right');
         if (headerRight && !document.getElementById('header-timer-btn')) {
           const btn = document.createElement('button');
@@ -3649,7 +3647,6 @@
           headerRight.insertBefore(btn, headerRight.firstChild);
         }
 
-        // 2. 하단 미니 바 & 원형 타이머 모달 DOM 주입
         if (!document.getElementById('ct-mini-bar')) {
           const wrap = document.createElement('div');
           wrap.innerHTML = `
@@ -3748,7 +3745,6 @@
           });
         }
 
-        // 3. 레시피 상세 모달 감지 → 조리 순서 시간 버튼 자동 부착
         const modalRoot = document.getElementById('modal-root');
         if (modalRoot) {
           const observer = new MutationObserver(() => enhanceRecipeSteps());
@@ -3773,5 +3769,12 @@
     })();
   </script>
   <script src="./cloud.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
