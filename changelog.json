@@ -1,0 +1,17 @@
+{
+  "app": "my-fridge",
+  "title": "나의 냉장고",
+  "accent": "#059669",
+  "releases": [
+    {
+      "version": "1.2.0",
+      "date": "2027-01-02",
+      "visibility": "public",
+      "items": [
+        { "type": "추가", "text": "Google Drive 자동 백업 연동 및 공유 안내 추가" },
+        { "type": "개선", "text": "부족 재료 2개 이하 레시피 필터 속도 및 정확도 개선" },
+        { "type": "추가", "text": "조리 타이머 프리셋(1~15분) 및 화면 꺼짐 방지 기능 추가" }
+      ]
+    }
+  ]
+}
